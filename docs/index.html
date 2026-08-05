@@ -1,1019 +1,637 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
-<meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.36">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
-<title>Odey Mofokeng</title>
-<style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
-code{white-space: pre-wrap;}
-span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
-div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-ul.task-list{list-style: none;}
-ul.task-list li input[type="checkbox"] {
-  width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
-  vertical-align: middle;
-}
-</style>
-
-
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
-<script src="site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/popper.min.js"></script>
-<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
-<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-a06763021a52c43c40a351ac8b799b8f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-dbc92dda8186f57fa2e333fbb71d6a9d.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-a06763021a52c43c40a351ac8b799b8f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
-<script src="site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-274f33919be7c064ed7de8aadd35fb25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-dc345c7be43b1f740bbd1844501944c1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-274f33919be7c064ed7de8aadd35fb25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
-  "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
-    "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
-  }
-}</script>
-<style>html{ scroll-behavior: smooth; }</style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Playfair+Display:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
-
-
-<link rel="stylesheet" href="styles.css">
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odey Mofokeng | Statistical Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        primary: '#1e3a8a',
+                        secondary: '#f59e0b',
+                        accent: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .pdf-container {
+            width: 100%;
+            height: 600px;
+            border: none;
+        }
+        .upload-zone {
+            border: 2px dashed #cbd5e1;
+            transition: all 0.3s ease;
+        }
+        .upload-zone:hover {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+    </style>
 </head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
 
-<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
-    const toggleBodyColorMode = (bsSheetEl) => {
-      const mode = bsSheetEl.getAttribute("data-mode");
-      const bodyEl = window.document.querySelector("body");
-      if (mode === "dark") {
-        bodyEl.classList.add("quarto-dark");
-        bodyEl.classList.remove("quarto-light");
-      } else {
-        bodyEl.classList.add("quarto-light");
-        bodyEl.classList.remove("quarto-dark");
-      }
-    }
-    const toggleBodyColorPrimary = () => {
-      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
-      if (bsSheetEl) {
-        toggleBodyColorMode(bsSheetEl);
-      }
-    }
-    const setColorSchemeToggle = (alternate) => {
-      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
-      for (let i=0; i < toggles.length; i++) {
-        const toggle = toggles[i];
-        if (toggle) {
-          if (alternate) {
-            toggle.classList.add("alternate");
-          } else {
-            toggle.classList.remove("alternate");
-          }
-        }
-      }
-    };
-    const toggleColorMode = (alternate) => {
-      // Switch the stylesheets
-      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
-      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
-      manageTransitions('#quarto-margin-sidebar .nav-link', false);
-      if (alternate) {
-        // note: dark is layered on light, we don't disable primary!
-        enableStylesheet(alternateStylesheets);
-        for (const sheetNode of alternateStylesheets) {
-          if (sheetNode.id === "quarto-bootstrap") {
-            toggleBodyColorMode(sheetNode);
-          }
-        }
-      } else {
-        disableStylesheet(alternateStylesheets);
-        enableStylesheet(primaryStylesheets)
-        toggleBodyColorPrimary();
-      }
-      manageTransitions('#quarto-margin-sidebar .nav-link', true);
-      // Switch the toggles
-      setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
-      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
-        manageTransitions("body", false);
-        window.scrollTo(0, 1);
-        setTimeout(() => {
-          window.scrollTo(0, 0);
-          manageTransitions("body", true);
-        }, 40);
-      }
-    }
-    const disableStylesheet = (stylesheets) => {
-      for (let i=0; i < stylesheets.length; i++) {
-        const stylesheet = stylesheets[i];
-        stylesheet.rel = 'disabled-stylesheet';
-      }
-    }
-    const enableStylesheet = (stylesheets) => {
-      for (let i=0; i < stylesheets.length; i++) {
-        const stylesheet = stylesheets[i];
-        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
-          stylesheet.rel = 'stylesheet';
-        }
-      }
-    }
-    const manageTransitions = (selector, allowTransitions) => {
-      const els = window.document.querySelectorAll(selector);
-      for (let i=0; i < els.length; i++) {
-        const el = els[i];
-        if (allowTransitions) {
-          el.classList.remove('notransition');
-        } else {
-          el.classList.add('notransition');
-        }
-      }
-    }
-    const isFileUrl = () => {
-      return window.location.protocol === 'file:';
-    }
-    const hasAlternateSentinel = () => {
-      let styleSentinel = getColorSchemeSentinel();
-      if (styleSentinel !== null) {
-        return styleSentinel === "alternate";
-      } else {
-        return false;
-      }
-    }
-    const setStyleSentinel = (alternate) => {
-      const value = alternate ? "alternate" : "default";
-      if (!isFileUrl()) {
-        window.localStorage.setItem("quarto-color-scheme", value);
-      } else {
-        localAlternateSentinel = value;
-      }
-    }
-    const getColorSchemeSentinel = () => {
-      if (!isFileUrl()) {
-        const storageValue = window.localStorage.getItem("quarto-color-scheme");
-        return storageValue != null ? storageValue : localAlternateSentinel;
-      } else {
-        return localAlternateSentinel;
-      }
-    }
-    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
-      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
-      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
-      let newTheme = '';
-      if(authorPrefersDark) {
-        newTheme = isAlternate ? baseTheme : alternateTheme;
-      } else {
-        newTheme = isAlternate ? alternateTheme : baseTheme;
-      }
-      const changeGiscusTheme = () => {
-        // From: https://github.com/giscus/giscus/issues/336
-        const sendMessage = (message) => {
-          const iframe = document.querySelector('iframe.giscus-frame');
-          if (!iframe) return;
-          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
-        }
-        sendMessage({
-          setConfig: {
-            theme: newTheme
-          }
-        });
-      }
-      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
-      if (isGiscussLoaded) {
-        changeGiscusTheme();
-      }
-    };
-    const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
-      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
-      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
-    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
-    // Dark / light mode switch
-    window.quartoToggleColorScheme = () => {
-      // Read the current dark / light value
-      let toAlternate = !hasAlternateSentinel();
-      toggleColorMode(toAlternate);
-      setStyleSentinel(toAlternate);
-      toggleGiscusIfUsed(toAlternate, darkModeDefault);
-      window.dispatchEvent(new Event('resize'));
-    };
-    // Switch to dark mode if need be
-    if (hasAlternateSentinel()) {
-      toggleColorMode(true);
-    } else {
-      toggleColorMode(false);
-    }
-  </script>
-
-<div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
-      <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">OM</span>
-    </a>
-  </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
-</button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="./index.html" aria-current="page"> 
-<span class="menu-text">Home</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./about.html"> 
-<span class="menu-text">About</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./projects.html"> 
-<span class="menu-text">Projects</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./contact.html"> 
-<span class="menu-text">Contact</span></a>
-  </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://www.linkedin.com/in/odey-mofokeng-94b043238/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/odeymofokeng-wits"> <i class="bi bi-github" role="img" aria-label="GitHub">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
-</ul>
-          </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
-</div>
-      </div> <!-- /container-fluid -->
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="font-serif text-2xl font-bold text-primary">OM</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#about" class="hover:text-primary transition-colors">About</a>
+                        <a href="#projects" class="hover:text-primary transition-colors">Projects</a>
+                        <a href="#skills" class="hover:text-primary transition-colors">Skills</a>
+                        <a href="#education" class="hover:text-primary transition-colors">Education</a>
+                        <a href="#contact" class="hover:text-primary transition-colors">Contact</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+                    </button>
+                    <a href="mailto:mofokengodey@gmail.com" class="bg-primary text-white px-4 py-2 rounded-full hover:bg-blue-800 transition-colors text-sm font-medium">
+                        Hire Me
+                    </a>
+                </div>
+            </div>
+        </div>
     </nav>
-</header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
-<!-- sidebar -->
-<!-- margin-sidebar -->
-    
-<!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
 
+    <!-- Hero Section -->
+    <section id="about" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900 text-primary dark:text-blue-300 text-sm font-medium">
+                    <span class="flex h-2 w-2 rounded-full bg-primary mr-2"></span>
+                    Available for Opportunities
+                </div>
+                <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight">
+                    Odey <span class="gradient-text">Mofokeng</span>
+                </h1>
+                <p class="text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Actuarial Science & Mathematical Statistics Graduate
+                </p>
+                <p class="text-slate-600 dark:text-slate-400 max-w-lg">
+                    Transforming complex spatial and statistical data into actionable insights. 
+                    Expert in R, SQL, and predictive modelling with award-winning research experience.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#projects" class="bg-primary text-white px-8 py-3 rounded-full hover:bg-blue-800 transition-all transform hover:scale-105 font-medium">
+                        View Projects
+                    </a>
+                    <a href="#contact" class="border-2 border-primary text-primary dark:text-white px-8 py-3 rounded-full hover:bg-primary hover:text-white transition-all font-medium">
+                        Get in Touch
+                    </a>
+                </div>
+                <div class="flex items-center space-x-6 pt-6 text-slate-600 dark:text-slate-400">
+                    <a href="https://www.linkedin.com/in/odey-mofokeng-94b043238/" target="_blank" class="hover:text-primary text-2xl"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/odeymofokeng-wits" target="_blank" class="hover:text-primary text-2xl"><i class="fab fa-github"></i></a>
+                    <a href="mailto:mofokengodey@gmail.com" class="hover:text-primary text-2xl"><i class="fas fa-envelope"></i></a>
+                    <span class="text-sm">📍 Lenasia South, Gauteng</span>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-400 rounded-3xl transform rotate-6 opacity-20"></div>
+                <div class="relative bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-2xl">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-blue-50 dark:bg-slate-700 p-4 rounded-2xl text-center">
+                            <div class="text-3xl font-bold text-primary">7</div>
+                            <div class="text-sm text-slate-600 dark:text-slate-300">Actuarial Exams</div>
+                        </div>
+                        <div class="bg-amber-50 dark:bg-slate-700 p-4 rounded-2xl text-center">
+                            <div class="text-3xl font-bold text-secondary">1st</div>
+                            <div class="text-sm text-slate-600 dark:text-slate-300">SASA Prize</div>
+                        </div>
+                        <div class="bg-purple-50 dark:bg-slate-700 p-4 rounded-2xl text-center">
+                            <div class="text-3xl font-bold text-purple-600">MSc</div>
+                            <div class="text-sm text-slate-600 dark:text-slate-300">In Progress</div>
+                        </div>
+                        <div class="bg-green-50 dark:bg-slate-700 p-4 rounded-2xl text-center">
+                            <div class="text-3xl font-bold text-green-600">Dist</div>
+                            <div class="text-sm text-slate-600 dark:text-slate-300">Honours</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white dark:bg-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif font-bold mb-4">Featured Projects</h2>
+                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                    A collection of my research and analytical work. Click on any project to view 
+                    documentation, code snippets, and uploaded files.
+                </p>
+            </div>
 
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                <!-- Project 1: Regression Kriging -->
+                <div class="project-card bg-slate-50 dark:bg-slate-700 rounded-2xl overflow-hidden card-hover cursor-pointer" onclick="openProjectModal('kriging')">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-6xl">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded-full">Spatial Statistics</span>
+                            <span class="text-amber-500"><i class="fas fa-trophy"></i> 1st Prize</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Regression Kriging for Wastewater Surveillance</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm mb-4">
+                            Honours research project analysing spatial wastewater data using geostatistical modelling in R.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-slate-200 dark:bg-slate-600 px-2 py-1 rounded">R</span>
+                            <span class="text-xs bg-slate-200 dark:bg-slate-600 px-2 py-1 rounded">Geostatistics</span>
+                            <span class="text-xs bg-slate-200 dark:bg-slate-600 px-2 py-1 rounded">Kriging</span>
+                        </div>
+                        <div class="flex items-center text-primary text-sm font-medium">
+                            <span>View Documentation</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </div>
 
+                <!-- Project 2: ASA DataFest -->
+                <div class="project-card bg-slate-50 dark:bg-slate-700 rounded-2xl overflow-hidden card-hover cursor-pointer" onclick="openProjectModal('datafest')">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-white text-6xl">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 text-xs rounded-full">Data Competition</span>
+                            <span class="text-slate-500 text-xs">2025</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">ASA DataFest 2025</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm mb-4">
+                            Team-based analysis of large real-world datasets under time constraints with industry presentation.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-slate-200 dark:bg-slate-600 px-2 py-1 rounded">EDA</span>
+                            <span class="text-xs bg-slate-200 dark:bg-slate-600 px-2 py-1 rounded">Teamwork</span>
+                            <span class="text-xs bg-slate-200 dark:bg-slate-600 px-2 py-1 rounded">Visualization</span>
+                        </div>
+                        <div class="flex items-center text-primary text-sm font-medium">
+                            <span>View Documentation</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </div>
 
+                <!-- Project 3: Reliability Analysis -->
+                <div class="project-card bg-slate-50 dark:bg-slate-700 rounded-2xl overflow-hidden card-hover cursor-pointer" onclick="openProjectModal('reliability')">
+                    <div class="h-48 bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center text-white text-6xl">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs rounded-full">Survival Analysis</span>
+                            <span class="text-slate-500 text-xs">Coursework</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Statistical Elements of Reliability Analysis</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm mb-4">
+                            Lifetime data modelling and failure time analysis mini-project.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-slate-200 dark:bg-slate-600 px-2 py-1 rounded">Survival</span>
+                            <span class="text-xs bg-slate-200 dark:bg-slate-600 px-2 py-1 rounded">R</span>
+                            <span class="text-xs bg-slate-200 dark:bg-slate-600 px-2 py-1 rounded">Modelling</span>
+                        </div>
+                        <div class="flex items-center text-primary text-sm font-medium">
+                            <span>View Documentation</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </div>
 
-<!-- ====== HERO SECTION ====== -->
-<div class="hero-section">
-<div class="hero-content container">
+                <!-- Project 4: Applied Sampling -->
+                <div class="project-card bg-slate-50 dark:bg-slate-700 rounded-2xl overflow-hidden card-hover cursor-pointer" onclick="openProjectModal('sampling')">
+                    <div class="h-48 bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white text-6xl">
+                        <i class="fas fa-random"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 text-xs rounded-full">Survey Design</span>
+                            <span class="text-amber-500 text-xs">Top Performance</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Applied Sampling Project</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm mb-4">
+                            Survey design, estimation techniques, and variance analysis.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-slate-200 dark:bg-slate-600 px-2 py-1 rounded">Sampling</span>
+                            <span class="text-xs bg-slate-200 dark:bg-slate-600 px-2 py-1 rounded">Variance</span>
+                            <span class="text-xs bg-slate-200 dark:bg-slate-600 px-2 py-1 rounded">Estimation</span>
+                        </div>
+                        <div class="flex items-center text-primary text-sm font-medium">
+                            <span>View Documentation</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </div>
 
-<div class="row align-items-center g-5">
+                <!-- Project 5: Biostatistics -->
+                <div class="project-card bg-slate-50 dark:bg-slate-700 rounded-2xl overflow-hidden card-hover cursor-pointer" onclick="openProjectModal('biostats')">
+                    <div class="h-48 bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-white text-6xl">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="px-3 py-1 bg-teal-100 dark:bg-teal-900 text-teal-800 dark:text-teal-200 text-xs rounded-full">Health Data</span>
+                            <span class="text-slate-500 text-xs">Coursework</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Biostatistics Application</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm mb-4">
+                            Statistical methods applied to biological and health-related data.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-slate-200 dark:bg-slate-600 px-2 py-1 rounded">Biostats</span>
+                            <span class="text-xs bg-slate-200 dark:bg-slate-600 px-2 py-1 rounded">Health</span>
+                            <span class="text-xs bg-slate-200 dark:bg-slate-600 px-2 py-1 rounded">R</span>
+                        </div>
+                        <div class="flex items-center text-primary text-sm font-medium">
+                            <span>View Documentation</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- Left: Text -->
-<div class="col-lg-7">
+    <!-- Project Modal -->
+    <div id="projectModal" class="fixed inset-0 bg-black/50 hidden z-50 overflow-y-auto backdrop-blur-sm">
+        <div class="min-h-screen px-4 text-center">
+            <div class="fixed inset-0 transition-opacity" onclick="closeProjectModal()"></div>
+            
+            <span class="inline-block h-screen align-middle" aria-hidden="true">&#8203;</span>
+            
+            <div class="inline-block w-full max-w-5xl p-6 my-8 text-left align-middle transition-all transform bg-white dark:bg-slate-800 shadow-xl rounded-2xl relative">
+                <button onclick="closeProjectModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
 
-<div class="hero-badge animate-in">
-<span class="pulse-dot"></span>
-Available for Opportunities
-</div>
+                                <div id="modalContent">
+                    <!-- Content injected via JavaScript -->
+                </div>
+                
+                <!-- Project Files Display - ADD THIS SECTION -->
+                <div class="mt-8 pt-8 border-t border-slate-200 dark:border-slate-700">
+                    <h4 class="text-lg font-bold mb-4 flex items-center">
+                        <i class="fas fa-folder-open mr-2 text-primary"></i>
+                        Project Documentation & Files
+                    </h4>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- PDF Display -->
+                        <div id="pdfPreview" class="hidden space-y-2">
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Research Paper / PDF</label>
+                            <iframe class="pdf-container rounded-lg" id="pdfFrame"></iframe>
+                        </div>
 
-<h1 class="display-3 fw-bold mt-3 mb-3 animate-in animate-delay-1" style="font-family: var(--om-font-heading); line-height: 1.1;">
-Odey <span class="gradient-text">Mofokeng</span>
-</h1>
+                        <!-- Images Display -->
+                        <div id="imagePreview" class="hidden space-y-2">
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Images & Visualizations</label>
+                            <div id="imagesGrid" class="grid grid-cols-2 gap-2">
+                                <!-- Images injected here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
 
-<p class="fs-4 mb-2 animate-in animate-delay-2" style="font-weight: 500; color: var(--om-primary);">
-Actuarial Science &amp; Mathematical Statistics Graduate
-</p>
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-slate-50 dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-serif font-bold text-center mb-12">Technical Expertise</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-code mr-2 text-primary"></i> Programming
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between mb-1"><span>R (tidyverse, ggplot2, caret)</span><span>95%</span></div>
+                            <div class="w-full bg-slate-200 rounded-full h-2"><div class="bg-primary h-2 rounded-full" style="width: 95%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>SQL</span><span>85%</span></div>
+                            <div class="w-full bg-slate-200 rounded-full h-2"><div class="bg-primary h-2 rounded-full" style="width: 85%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>Excel (Advanced)</span><span>90%</span></div>
+                            <div class="w-full bg-slate-200 rounded-full h-2"><div class="bg-primary h-2 rounded-full" style="width: 90%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>Power BI</span><span>80%</span></div>
+                            <div class="w-full bg-slate-200 rounded-full h-2"><div class="bg-primary h-2 rounded-full" style="width: 80%"></div></div>
+                        </div>
+                    </div>
+                </div>
 
-<p class="mb-4 animate-in animate-delay-3" style="max-width: 540px; color: #7A6C5E; font-size: 1.1rem; line-height: 1.7;">
-Transforming complex spatial and statistical data into actionable insights.
-Expert in <strong>R</strong>, <strong>SQL</strong>, and <strong>predictive modelling</strong> with award-winning research experience
-in geostatistics and actuarial science.
-</p>
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-brain mr-2 text-secondary"></i> Statistical Methods
+                    </h3>
+                    <ul class="space-y-2 text-slate-600 dark:text-slate-300">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Regression Analysis</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Spatial Statistics & Geostatistics</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Predictive Modelling</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Time Series Analysis</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Survival Analysis</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Machine Learning</li>
+                    </ul>
+                </div>
 
-<div class="d-flex flex-wrap gap-3 mb-4 animate-in animate-delay-4">
-<a href="./projects.html" class="btn-primary-custom">
-View Projects <i class="fas fa-arrow-right"></i>
-</a>
-<a href="./contact.html" class="btn-outline-custom">
-Get in Touch
-</a>
-</div>
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-briefcase mr-2 text-purple-500"></i> Actuarial
+                    </h3>
+                    <div class="grid grid-cols-2 gap-2 text-sm">
+                        <div class="bg-slate-100 dark:bg-slate-700 p-2 rounded text-center">A111</div>
+                        <div class="bg-slate-100 dark:bg-slate-700 p-2 rounded text-center">A112</div>
+                        <div class="bg-slate-100 dark:bg-slate-700 p-2 rounded text-center">A211</div>
+                        <div class="bg-slate-100 dark:bg-slate-700 p-2 rounded text-center">A212</div>
+                        <div class="bg-slate-100 dark:bg-slate-700 p-2 rounded text-center">A213</div>
+                        <div class="bg-slate-100 dark:bg-slate-700 p-2 rounded text-center">A113</div>
+                        <div class="bg-slate-100 dark:bg-slate-700 p-2 rounded text-center">N111</div>
+                        <div class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 p-2 rounded text-center font-bold">7 Passed</div>
+                    </div>
+                    <p class="mt-3 text-xs text-slate-500">Professional Actuarial Exams (IFOA/ASSA)</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<div class="d-flex align-items-center gap-4 mt-3 animate-in animate-delay-4" style="color: #8B7355;">
-<a href="https://www.linkedin.com/in/odey-mofokeng-94b043238/" target="_blank" style="font-size: 1.4rem; color: #8B7355;" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-<a href="https://github.com/odeymofokeng-wits" target="_blank" style="font-size: 1.4rem; color: #8B7355;" aria-label="GitHub"><i class="fab fa-github"></i></a>
-<a href="mailto:mofokengodey@gmail.com" style="font-size: 1.4rem; color: #8B7355;" aria-label="Email"><i class="fas fa-envelope"></i></a>
-<span style="font-size: .9rem;">📍 Lenasia South, Gauteng</span>
-</div>
+    <!-- Education Timeline -->
+    <section id="education" class="py-20 bg-white dark:bg-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-serif font-bold text-center mb-12">Education</h2>
+            
+            <div class="space-y-8">
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="flex-grow pb-8 border-l-2 border-slate-200 dark:border-slate-600 pl-8 relative">
+                        <div class="absolute -left-2 top-0 w-4 h-4 bg-primary rounded-full"></div>
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2">
+                            <h3 class="text-xl font-bold">MSc in Mathematical Statistics</h3>
+                            <span class="text-sm bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full">2026</span>
+                        </div>
+                        <p class="text-primary font-medium">University of the Witwatersrand</p>
+                        <p class="text-slate-600 dark:text-slate-400 mt-2">Dissertation in progress. Focus on spatial statistics and actuarial science.</p>
+                    </div>
+                </div>
 
-</div>
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="flex-grow pb-8 border-l-2 border-slate-200 dark:border-slate-600 pl-8 relative">
+                        <div class="absolute -left-2 top-0 w-4 h-4 bg-secondary rounded-full"></div>
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2">
+                            <h3 class="text-xl font-bold">BSc Honours in Mathematical Statistics</h3>
+                            <span class="text-sm bg-amber-100 dark:bg-amber-900 text-amber-800 dark:text-amber-200 px-3 py-1 rounded-full">2025</span>
+                        </div>
+                        <p class="text-primary font-medium">University of the Witwatersrand</p>
+                        <p class="text-slate-600 dark:text-slate-400 mt-2">Graduated with Distinction. Coursework: Spatial Statistics, Statistical ML, Operations Research.</p>
+                    </div>
+                </div>
 
-<!-- Right: Stats Cards -->
-<div class="col-lg-5">
-<div class="row g-3">
-<div class="col-6">
-<div class="stat-card">
-<div class="stat-value" style="color: var(--om-primary);">7</div>
-<div class="stat-label">Actuarial Exams</div>
-</div>
-</div>
-<div class="col-6">
-<div class="stat-card">
-<div class="stat-value" style="color: var(--om-secondary);">1st</div>
-<div class="stat-label">SASA Prize</div>
-</div>
-</div>
-<div class="col-6">
-<div class="stat-card">
-<div class="stat-value" style="color: #7c3aed;">MSc</div>
-<div class="stat-label">In Progress</div>
-</div>
-</div>
-<div class="col-6">
-<div class="stat-card">
-<div class="stat-value" style="color: #5C9A4F;">84%</div>
-<div class="stat-label">Honours Project</div>
-</div>
-</div>
-</div>
-</div>
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="flex-grow pb-8 border-l-2 border-slate-200 dark:border-slate-600 pl-8 relative">
+                        <div class="absolute -left-2 top-0 w-4 h-4 bg-purple-600 rounded-full"></div>
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2">
+                            <h3 class="text-xl font-bold">BSc in Actuarial Science</h3>
+                            <span class="text-sm bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 px-3 py-1 rounded-full">2022-2024</span>
+                        </div>
+                        <p class="text-primary font-medium">University of the Witwatersrand</p>
+                        <p class="text-slate-600 dark:text-slate-400 mt-2">Actuarial Reserving, Survival Analysis, Time Series, Actuarial Economics.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-</div>
-</div>
-</div>
+    <!-- Achievements -->
+    <section class="py-16 bg-slate-50 dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-6 text-center">
+                <div class="p-6 bg-white dark:bg-slate-800 rounded-xl shadow">
+                    <i class="fas fa-trophy text-4xl text-yellow-500 mb-3"></i>
+                    <h3 class="font-bold">First Prize</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">SASA Conference 2025</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-slate-800 rounded-xl shadow">
+                    <i class="fas fa-medal text-4xl text-blue-500 mb-3"></i>
+                    <h3 class="font-bold">Top 100 Achiever</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Free State Province</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-slate-800 rounded-xl shadow">
+                    <i class="fas fa-percentage text-4xl text-green-500 mb-3"></i>
+                    <h3 class="font-bold">100%</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Physical Sciences NSC</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-slate-800 rounded-xl shadow">
+                    <i class="fas fa-user-graduate text-4xl text-purple-500 mb-3"></i>
+                    <h3 class="font-bold">SAADP Alumni</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Actuarial Development</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- ====== FEATURED PROJECTS PREVIEW ====== -->
-<section class="page-section reveal">
-<div class="container">
+    <!-- Contact -->
+    <section id="contact" class="py-20 bg-primary text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-serif font-bold mb-6">Let's Work Together</h2>
+            <p class="text-xl mb-8 text-blue-100">Available for data science, actuarial, and statistical consulting opportunities.</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-6 mb-12">
+                <a href="mailto:mofokengodey@gmail.com" class="flex items-center justify-center gap-3 bg-white text-primary px-8 py-4 rounded-full font-bold hover:bg-blue-50 transition-colors">
+                    <i class="fas fa-envelope"></i>
+                    mofokengodey@gmail.com
+                </a>
+                <a href="tel:+27639633131" class="flex items-center justify-center gap-3 border-2 border-white text-white px-8 py-4 rounded-full font-bold hover:bg-white hover:text-primary transition-colors">
+                    <i class="fas fa-phone"></i>
+                    +27 63 963 3131
+                </a>
+            </div>
 
-<div class="section-header">
-<h2 class="anchored">Featured Work</h2>
-<p>A selection of my research and analytical projects spanning geostatistics, survival analysis, and survey methodology.</p>
-</div>
+            <div class="flex justify-center space-x-6">
+                <a href="#" class="text-2xl hover:text-secondary transition-colors"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="text-2xl hover:text-secondary transition-colors"><i class="fab fa-github"></i></a>
+                <a href="#" class="text-2xl hover:text-secondary transition-colors"><i class="fas fa-globe"></i></a>
+            </div>
+        </div>
+    </section>
 
-<div class="project-grid">
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm">
+        <p>&copy; 2026 Odey Mofokeng. All rights reserved.</p>
+    </footer>
 
-<!-- Project 1 -->
-<div class="project-card">
-<div class="card-header gradient-blue">
-<i class="fas fa-map-marked-alt"></i>
-</div>
-<div class="card-body">
-<div class="d-flex justify-content-between align-items-start mb-2">
-<span class="card-tag" style="background: rgba(184,92,56,.1); color: var(--om-primary);">Spatial Statistics</span>
-<span style="color: var(--om-secondary);"><i class="fas fa-trophy"></i></span>
-</div>
-<h3 class="card-title anchored">Regression Kriging for Wastewater Surveillance</h3>
-<p class="card-desc">Honours research project analysing spatial wastewater data using geostatistical modelling in R. Awarded 1st Prize at SASA Conference and the Peter Fridjhon Gold Medal.</p>
-<div class="card-skills">
-<span class="skill-pill">R</span>
-<span class="skill-pill">Geostatistics</span>
-<span class="skill-pill">Kriging</span>
-</div>
-<a href="./projects.html#regression-kriging" class="card-link">View Project <i class="fas fa-arrow-right"></i></a>
-</div>
-</div>
-
-<!-- Project 2 -->
-<div class="project-card">
-<div class="card-header gradient-purple">
-<i class="fas fa-chart-line"></i>
-</div>
-<div class="card-body">
-<div class="d-flex justify-content-between align-items-start mb-2">
-<span class="card-tag" style="background: rgba(139,94,60,.1); color: #8B5E3C;">Data Competition</span>
-<span style="color: #8B7355; font-size: .75rem;">2025–2026</span>
-</div>
-<h3 class="card-title anchored">ASA DataFest 2025 &amp; Facilitator 2026</h3>
-<p class="card-desc">Team-based analysis of large real-world datasets. Selected as Facilitator for ASA DataFest 2026, mentoring teams and guiding data analysis workflows.</p>
-<div class="card-skills">
-<span class="skill-pill">EDA</span>
-<span class="skill-pill">Teamwork</span>
-<span class="skill-pill">Visualization</span>
-</div>
-<a href="./projects.html#asa-datafest" class="card-link">View Project <i class="fas fa-arrow-right"></i></a>
-</div>
-</div>
-
-<!-- Project 3 -->
-<div class="project-card">
-<div class="card-header gradient-orange">
-<i class="fas fa-random"></i>
-</div>
-<div class="card-body">
-<div class="d-flex justify-content-between align-items-start mb-2">
-<span class="card-tag" style="background: rgba(160,82,45,.1); color: #A0522D;">Survey Design</span>
-<span style="color: var(--om-secondary); font-size: .75rem;"><i class="fas fa-star"></i> Top</span>
-</div>
-<h3 class="card-title anchored">Applied Sampling — EV Adoption</h3>
-<p class="card-desc">Top-performing mini-project estimating electric vehicle adoption using stratified sampling with 23.75% variance reduction and Bayesian estimation.</p>
-<div class="card-skills">
-<span class="skill-pill">Sampling</span>
-<span class="skill-pill">Bayesian</span>
-<span class="skill-pill">R</span>
-</div>
-<a href="./projects.html#applied-sampling" class="card-link">View Project <i class="fas fa-arrow-right"></i></a>
-</div>
-</div>
-
-</div>
-
-<div class="text-center mt-5">
-<a href="./projects.html" class="btn-outline-custom">View All Projects <i class="fas fa-arrow-right ms-1"></i></a>
-</div>
-
-</div>
-</section>
-
-<!-- ====== QUICK SKILLS BAR ====== -->
-<section class="page-section reveal" style="background: var(--om-gradient-subtle);">
-<div class="container">
-
-<div class="section-header">
-<h2 class="anchored">At a Glance</h2>
-<p>Core competencies built through rigorous academic training and applied research.</p>
-</div>
-
-<div class="row g-4">
-
-<div class="col-md-4">
-<div class="skill-category">
-<h3 class="anchored"><i class="fas fa-code" style="color: var(--om-primary);"></i> Programming</h3>
-<div class="progress-bar-container">
-<div class="progress-label"><span>R (tidyverse, ggplot2, caret)</span><span>95%</span></div>
-<div class="progress-track"><div class="progress-fill" style="width: 95%;"></div></div>
-</div>
-<div class="progress-bar-container">
-<div class="progress-label"><span>SQL</span><span>85%</span></div>
-<div class="progress-track"><div class="progress-fill" style="width: 85%;"></div></div>
-</div>
-<div class="progress-bar-container">
-<div class="progress-label"><span>Excel (Advanced)</span><span>90%</span></div>
-<div class="progress-track"><div class="progress-fill" style="width: 90%;"></div></div>
-</div>
-<div class="progress-bar-container">
-<div class="progress-label"><span>Power BI</span><span>80%</span></div>
-<div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
-</div>
-</div>
-</div>
-
-<div class="col-md-4">
-<div class="skill-category">
-<h3 class="anchored"><i class="fas fa-brain" style="color: var(--om-secondary);"></i> Statistical Methods</h3>
-<ul class="method-list">
-<li><i class="fas fa-check-circle"></i> Regression Analysis</li>
-<li><i class="fas fa-check-circle"></i> Spatial Statistics &amp; Geostatistics</li>
-<li><i class="fas fa-check-circle"></i> Predictive Modelling</li>
-<li><i class="fas fa-check-circle"></i> Time Series Analysis</li>
-<li><i class="fas fa-check-circle"></i> Survival Analysis</li>
-<li><i class="fas fa-check-circle"></i> Bayesian Statistics</li>
-</ul>
-</div>
-</div>
-
-<div class="col-md-4">
-<div class="skill-category">
-<h3 class="anchored"><i class="fas fa-briefcase" style="color: #7c3aed;"></i> Actuarial Exams</h3>
-<div class="exam-grid">
-<div class="exam-cell passed">A111</div>
-<div class="exam-cell passed">A112</div>
-<div class="exam-cell passed">A211</div>
-<div class="exam-cell passed">A212</div>
-<div class="exam-cell passed">A213</div>
-<div class="exam-cell passed">A113</div>
-<div class="exam-cell passed">N111</div>
-<div class="exam-summary">7 Passed</div>
-</div>
-<p style="font-size: .75rem; color: #8B7355; margin-top: .75rem; margin-bottom: 0;">Professional Actuarial Exams (IFOA/ASSA)</p>
-</div>
-</div>
-
-</div>
-
-</div>
-</section>
-
-
-
-
-
-</main> <!-- /main -->
-<script id="quarto-html-after-body" type="application/javascript">
-  window.document.addEventListener("DOMContentLoaded", function (event) {
-    // Ensure there is a toggle, if there isn't float one in the top right
-    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
-      const i = window.document.createElement("i");
-      i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
-    }
-    setColorSchemeToggle(hasAlternateSentinel())
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
-    const isCodeAnnotation = (el) => {
-      for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
-          return true;
-        }
-      }
-      return false;
-    }
-    const onCopySuccess = function(e) {
-      // button target
-      const button = e.trigger;
-      // don't keep focus
-      button.blur();
-      // flash "checked"
-      button.classList.add('code-copy-button-checked');
-      var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
-      let tooltip;
-      if (window.bootstrap) {
-        button.setAttribute("data-bs-toggle", "tooltip");
-        button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
-            customClass: "code-copy-button-tooltip",
-            offset: [0, -8]});
-        tooltip.show();    
-      }
-      setTimeout(function() {
-        if (tooltip) {
-          tooltip.hide();
-          button.removeAttribute("data-bs-title");
-          button.removeAttribute("data-bs-toggle");
-          button.removeAttribute("data-bs-placement");
-        }
-        button.setAttribute("title", currentTitle);
-        button.classList.remove('code-copy-button-checked');
-      }, 1000);
-      // clear code selection
-      e.clearSelection();
-    }
-    const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-    }
-    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-      text: getTextToCopy
-    });
-    clipboard.on('success', onCopySuccess);
-    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-        text: getTextToCopy,
-        container: window.document.getElementById('quarto-embedded-source-code-modal')
-      });
-      clipboardModal.on('success', onCopySuccess);
-    }
-      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-      var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/odeymofokeng-wits\.github\.io\/my_portfolio\/");
-      var isInternal = (href) => {
-          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-      }
-      // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-      for (var i=0; i<links.length; i++) {
-        const link = links[i];
-        if (!isInternal(link.href)) {
-          // undo the damage that might have been done by quarto-nav.js in the case of
-          // links that we want to consider external
-          if (link.dataset.originalHref !== undefined) {
-            link.href = link.dataset.originalHref;
-          }
-        }
-      }
-    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-      const config = {
-        allowHTML: true,
-        maxWidth: 500,
-        delay: 100,
-        arrow: false,
-        appendTo: function(el) {
-            return el.parentElement;
-        },
-        interactive: true,
-        interactiveBorder: 10,
-        theme: 'quarto',
-        placement: 'bottom-start',
-      };
-      if (contentFn) {
-        config.content = contentFn;
-      }
-      if (onTriggerFn) {
-        config.onTrigger = onTriggerFn;
-      }
-      if (onUntriggerFn) {
-        config.onUntrigger = onUntriggerFn;
-      }
-      window.tippy(el, config); 
-    }
-    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-    for (var i=0; i<noterefs.length; i++) {
-      const ref = noterefs[i];
-      tippyHover(ref, function() {
-        // use id or data attribute instead here
-        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-        try { href = new URL(href).hash; } catch {}
-        const id = href.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note) {
-          return note.innerHTML;
-        } else {
-          return "";
-        }
-      });
-    }
-    const xrefs = window.document.querySelectorAll('a.quarto-xref');
-    const processXRef = (id, note) => {
-      // Strip column container classes
-      const stripColumnClz = (el) => {
-        el.classList.remove("page-full", "page-columns");
-        if (el.children) {
-          for (const child of el.children) {
-            stripColumnClz(child);
-          }
-        }
-      }
-      stripColumnClz(note)
-      if (id === null || id.startsWith('sec-')) {
-        // Special case sections, only their first couple elements
-        const container = document.createElement("div");
-        if (note.children && note.children.length > 2) {
-          container.appendChild(note.children[0].cloneNode(true));
-          for (let i = 1; i < note.children.length; i++) {
-            const child = note.children[i];
-            if (child.tagName === "P" && child.innerText === "") {
-              continue;
-            } else {
-              container.appendChild(child.cloneNode(true));
-              break;
+    <script>
+        // Project Data - EDIT THIS OBJECT TO ADD/PERSIST PROJECT FILES
+        const projectsData = {
+            kriging: {
+    title: "Regression Kriging for Wastewater Surveillance",
+    description: "Developed regression-kriging models in R to analyse spatial wastewater data and capture spatial dependencies. Performed data preprocessing, feature engineering, and spatial cross-validation.",
+    details: "This research project involved developing advanced spatial statistical models to analyse wastewater surveillance data. The study compared regression-kriging approaches against standard kriging methods using rigorous diagnostic metrics. The work was presented at the South African Statistical Association (SASA) Annual Conference where it earned First Prize for Best Poster.",
+    skills: ["R", "Geostatistics", "Spatial Cross-Validation", "Regression Kriging"],
+    pdfUrl: "assets/kriging/Wastewater_Modelling_Poster_Odey_Mofokeng.pdf",
+    images: [
+        "assets/kriging/kriging-map.jpeg",
+        "assets/kriging/kriging-chart.png"
+    ]
+},
+            datafest: {
+    title: "ASA DataFest 2025",
+    description: "Collaborated in a team to analyse large real-world datasets under time constraints. Employed exploratory data analysis, statistical modelling, and visualisation techniques.",
+    details: "Participated in the American Statistical Association DataFest competition, working collaboratively to extract insights from complex datasets. The project involved rapid prototyping of analytical solutions and presentation of findings to a panel of academic and industry judges.",
+    skills: ["Team Collaboration", "EDA", "Statistical Modelling", "Data Visualization"],
+    pdfUrl: "assets/datafest/SEPTEMBER25_wordpress_ASA Article.pdf",
+    images: [
+        "assets/datafest/Day 1_11.jpg",
+        "assets/datafest/Day 3_Group_photo.jpg"
+    ]
+},
+            reliability: {
+                title: "Statistical Elements of Reliability Analysis",
+                description: "Mini-project focusing on lifetime data modelling and failure time analysis using survival analysis techniques.",
+                details: "An in-depth analysis of reliability data focusing on modelling failure times and understanding lifetime distributions. The project applied various survival analysis techniques to real or simulated reliability datasets.",
+                skills: ["Survival Analysis", "Lifetime Data", "Failure Modelling"],
+                pdfUrl: "",
+                images: []
+            },
+            sampling: {
+    title: "Applied Sampling Project",
+    description: "Top-performing mini-project involving survey design, estimation techniques, and variance analysis. Stratified sampling analysis of EV adoption with Bayesian estimation.",
+    details: "This mini-project estimates electric vehicle adoption intentions among 10,000 urban residents using stratified sampling. The study achieves a 23.75% variance reduction over simple random sampling with a design-adjusted estimate of 0.4024 (SE = 0.0234, 95% CI: 0.3574–0.4490). Key techniques include cost-constrained allocation, post-stratification adjustment for missing-at-random nonresponse, and Bayesian estimation using binomial logit models. Monte Carlo simulation with 200 replications validates the design's precision and coverage.",
+    skills: ["Survey Design", "Stratified Sampling", "Bayesian Estimation", "R"],
+    pdfUrl: "assets/course_mini_projects/applied_sampling/Applied_Sampling_EV_Adoption_Report.pdf",
+                 images: []
+},
+            biostats: {
+                title: "Biostatistics Application",
+                description: "Applying statistical methods to biological and health-related data. Analysis of treatment-dependent censoring in survival data.",
+                details: "Statistical analysis of health and biological data, applying appropriate biostatistical methods to draw meaningful conclusions. This project examines the impact of treatment-dependent censoring on survival analysis, using techniques to assess bias and adjust for informative censoring in medical studies.",
+                skills: ["Biostatistics", "Health Data", "Survival Analysis", "R"],
+                pdfUrl: "assets/course_mini_projects/biostatistics/biostatistics_mini_slides.pdf",
+                images: []
             }
-          }
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(container);
-          }
-          return container.innerHTML
-        } else {
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(note);
-          }
-          return note.innerHTML;
+        };
+
+        // Dark Mode Toggle
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
         }
-      } else {
-        // Remove any anchor links if they are present
-        const anchorLink = note.querySelector('a.anchorjs-link');
-        if (anchorLink) {
-          anchorLink.remove();
+
+        // Check for saved theme preference
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(note);
-        }
-        if (note.classList.contains("callout")) {
-          return note.outerHTML;
-        } else {
-          return note.innerHTML;
-        }
-      }
-    }
-    for (var i=0; i<xrefs.length; i++) {
-      const xref = xrefs[i];
-      tippyHover(xref, undefined, function(instance) {
-        instance.disable();
-        let url = xref.getAttribute('href');
-        let hash = undefined; 
-        if (url.startsWith('#')) {
-          hash = url;
-        } else {
-          try { hash = new URL(url).hash; } catch {}
-        }
-        if (hash) {
-          const id = hash.replace(/^#\/?/, "");
-          const note = window.document.getElementById(id);
-          if (note !== null) {
-            try {
-              const html = processXRef(id, note.cloneNode(true));
-              instance.setContent(html);
-            } finally {
-              instance.enable();
-              instance.show();
+
+        // Modal Functions
+        function openProjectModal(projectId) {
+            const project = projectsData[projectId];
+            const modal = document.getElementById('projectModal');
+            const content = document.getElementById('modalContent');
+            
+            content.innerHTML = `
+                <h2 class="text-3xl font-bold mb-4 text-primary dark:text-blue-400">${project.title}</h2>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    ${project.skills.map(skill => `<span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm">${skill}</span>`).join('')}
+                </div>
+                <p class="text-slate-700 dark:text-slate-300 mb-4 leading-relaxed">${project.details}</p>
+                <div class="bg-slate-50 dark:bg-slate-700 p-4 rounded-lg">
+                    <h4 class="font-bold mb-2">Key Achievements:</h4>
+                    <p class="text-sm text-slate-600 dark:text-slate-300">${project.description}</p>
+                </div>
+            `;
+
+            // Load saved files if URLs exist in data
+            if (project.pdfUrl) {
+                document.getElementById('pdfPreview').classList.remove('hidden');
+                document.getElementById('pdfFrame').src = project.pdfUrl;
             }
-          } else {
-            // See if we can fetch this
-            fetch(url.split('#')[0])
-            .then(res => res.text())
-            .then(html => {
-              const parser = new DOMParser();
-              const htmlDoc = parser.parseFromString(html, "text/html");
-              const note = htmlDoc.getElementById(id);
-              if (note !== null) {
-                const html = processXRef(id, note);
-                instance.setContent(html);
-              } 
-            }).finally(() => {
-              instance.enable();
-              instance.show();
+            
+            if (project.images.length > 0) {
+                const imgContainer = document.getElementById('imagePreview');
+                imgContainer.classList.remove('hidden');
+                document.getElementById('imagesGrid').innerHTML = project.images.map(img => 
+                    `<img src="${img}" class="rounded-lg shadow-md w-full h-32 object-cover">`
+                ).join('');
+            }
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            // Clear temporary file previews
+            document.getElementById('pdfPreview').classList.add('hidden');
+            document.getElementById('imagePreview').classList.add('hidden');
+            document.getElementById('pdfFrame').src = '';
+        }
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
             });
-          }
-        } else {
-          // See if we can fetch a full url (with no hash to target)
-          // This is a special case and we should probably do some content thinning / targeting
-          fetch(url)
-          .then(res => res.text())
-          .then(html => {
-            const parser = new DOMParser();
-            const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.querySelector('main.content');
-            if (note !== null) {
-              // This should only happen for chapter cross references
-              // (since there is no id in the URL)
-              // remove the first header
-              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-                note.children[0].remove();
-              }
-              const html = processXRef(null, note);
-              instance.setContent(html);
-            } 
-          }).finally(() => {
-            instance.enable();
-            instance.show();
-          });
-        }
-      }, function(instance) {
-      });
-    }
-        let selectedAnnoteEl;
-        const selectorForAnnotation = ( cell, annotation) => {
-          let cellAttr = 'data-code-cell="' + cell + '"';
-          let lineAttr = 'data-code-annotation="' +  annotation + '"';
-          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-          return selector;
-        }
-        const selectCodeLines = (annoteEl) => {
-          const doc = window.document;
-          const targetCell = annoteEl.getAttribute("data-target-cell");
-          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-          const lineIds = lines.map((line) => {
-            return targetCell + "-" + line;
-          })
-          let top = null;
-          let height = null;
-          let parent = null;
-          if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
-            }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
-            }
-            selectedAnnoteEl = annoteEl;
-          }
-        };
-        const unselectCodeLines = () => {
-          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-          elementsIds.forEach((elId) => {
-            const div = window.document.getElementById(elId);
-            if (div) {
-              div.remove();
-            }
-          });
-          selectedAnnoteEl = undefined;
-        };
-          // Handle positioning of the toggle
-      window.addEventListener(
-        "resize",
-        throttle(() => {
-          elRect = undefined;
-          if (selectedAnnoteEl) {
-            selectCodeLines(selectedAnnoteEl);
-          }
-        }, 10)
-      );
-      function throttle(fn, ms) {
-      let throttle = false;
-      let timer;
-        return (...args) => {
-          if(!throttle) { // first call gets through
-              fn.apply(this, args);
-              throttle = true;
-          } else { // all the others get throttled
-              if(timer) clearTimeout(timer); // cancel #2
-              timer = setTimeout(() => {
-                fn.apply(this, args);
-                timer = throttle = false;
-              }, ms);
-          }
-        };
-      }
-        // Attach click handler to the DT
-        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-        for (const annoteDlNode of annoteDls) {
-          annoteDlNode.addEventListener('click', (event) => {
-            const clickedEl = event.target;
-            if (clickedEl !== selectedAnnoteEl) {
-              unselectCodeLines();
-              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-              if (activeEl) {
-                activeEl.classList.remove('code-annotation-active');
-              }
-              selectCodeLines(clickedEl);
-              clickedEl.classList.add('code-annotation-active');
-            } else {
-              // Unselect the line
-              unselectCodeLines();
-              clickedEl.classList.remove('code-annotation-active');
-            }
-          });
-        }
-    const findCites = (el) => {
-      const parentEl = el.parentElement;
-      if (parentEl) {
-        const cites = parentEl.dataset.cites;
-        if (cites) {
-          return {
-            el,
-            cites: cites.split(' ')
-          };
-        } else {
-          return findCites(el.parentElement)
-        }
-      } else {
-        return undefined;
-      }
-    };
-    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-    for (var i=0; i<bibliorefs.length; i++) {
-      const ref = bibliorefs[i];
-      const citeInfo = findCites(ref);
-      if (citeInfo) {
-        tippyHover(citeInfo.el, function() {
-          var popup = window.document.createElement('div');
-          citeInfo.cites.forEach(function(cite) {
-            var citeDiv = window.document.createElement('div');
-            citeDiv.classList.add('hanging-indent');
-            citeDiv.classList.add('csl-entry');
-            var biblioDiv = window.document.getElementById('ref-' + cite);
-            if (biblioDiv) {
-              citeDiv.innerHTML = biblioDiv.innerHTML;
-            }
-            popup.appendChild(citeDiv);
-          });
-          return popup.innerHTML;
         });
-      }
-    }
-  });
-  </script>
-</div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
-    <div class="nav-footer-left">
-      &nbsp;
-    </div>   
-    <div class="nav-footer-center">
-<p>© 2026 Odey Mofokeng — Built with <a href="https://quarto.org">Quarto</a></p>
-</div>
-    <div class="nav-footer-right">
-<p><a href="https://www.linkedin.com/in/odey-mofokeng-94b043238/" target="_blank" style="text-decoration:none;margin-right:0.75rem;"><i class="fab fa-linkedin" style="font-size:1.1rem;color:#7A6C5E;"></i></a> <a href="https://github.com/odeymofokeng-wits" target="_blank" style="text-decoration:none;"><i class="fab fa-github" style="font-size:1.1rem;color:#7A6C5E;"></i></a></p>
-</div>
-  </div>
-</footer>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  document.body.classList.add('js-ready');
-  
-  document.querySelectorAll('.project-card, .animate-in, .reveal').forEach(el => {
-    el.classList.add('animate');
-  });
-  
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-  
-  document.querySelectorAll('.reveal, .animate-in').forEach(el => observer.observe(el));
-  
-  document.querySelectorAll('.gallery-item img, .lightbox-trigger').forEach(img => {
-    img.style.cursor = 'pointer';
-    img.addEventListener('click', function() {
-      const lightbox = document.createElement('div');
-      lightbox.className = 'lightbox-overlay';
-      lightbox.innerHTML = '<div class="lightbox-content"><img src="' + this.src + '" alt="' + (this.alt || '') + '"><button class="lightbox-close" aria-label="Close">&times;</button></div>';
-      document.body.appendChild(lightbox);
-      document.body.style.overflow = 'hidden';
-      requestAnimationFrame(() => lightbox.classList.add('active'));
-      const close = () => {
-        lightbox.classList.remove('active');
-        setTimeout(() => { lightbox.remove(); document.body.style.overflow = ''; }, 300);
-      };
-      lightbox.querySelector('.lightbox-close').addEventListener('click', close);
-      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) close(); });
-      document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); } });
-    });
-  });
-});
-</script>
 
-
-
-
-<script src="site_libs/quarto-html/zenscroll-min.js"></script>
-</body></html>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>

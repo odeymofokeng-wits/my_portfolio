@@ -170,45 +170,65 @@ experience in Mathematical Statistics at Wits.
 </div>
 
 <!-- ============================================================ -->
-<!-- PROJECT 3: Reliability Analysis                               -->
+<!-- PROJECT 3: NITheCS Winter Internship                          -->
 <!-- ============================================================ -->
-<div id="reliability-analysis" class="mb-5" style="scroll-margin-top: 5rem;">
+<div id="nithecs-diabetes" class="mb-5" style="scroll-margin-top: 5rem;">
 <div style="background: var(--om-warm-white); border: 1px solid rgba(201,149,93,.1); border-radius: var(--om-radius-lg); overflow: hidden;">
 <div style="height: 6px; background: linear-gradient(135deg, #5C7A4F, #8BA879);"></div>
 
-<div class="p-4 p-lg-5">
+<div class="row g-0">
+<div class="col-lg-7 p-4 p-lg-5">
 <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
-<span class="card-tag" style="background: rgba(92,122,79,.1); color: #5C7A4F;">Survival Analysis</span>
-<span class="card-tag" style="background: rgba(148,163,184,.1); color: #8B7355;">Coursework</span>
+<span class="card-tag" style="background: rgba(92,122,79,.1); color: #5C7A4F;">Machine Learning</span>
+<span class="card-tag" style="background: rgba(148,163,184,.1); color: #8B7355;">Internship</span>
 </div>
 
 <h3 style="font-family: var(--om-font-heading); font-size: 1.6rem; font-weight: 800;">
-Statistical Elements of Reliability Analysis
+NITheCS Winter 2026: Diabetes Risk Prediction
 </h3>
 
 <p style="color: #5C3D2E; line-height: 1.8; margin-top: 1rem;">
-An in-depth mini-project focusing on the statistical foundations of reliability analysis — the study of
-how long systems and components operate before failure. The project explored lifetime data modelling
-and failure time analysis using a range of survival analysis techniques, including Kaplan-Meier estimation,
-parametric survival models (Weibull, exponential, log-normal), and Cox proportional hazards regression.
+A comparative analysis of Elastic Net, GAM, Random Forest, and XGBoost for Type 2 diabetes risk prediction using the CDC BRFSS 2015 health survey data. Conducted during the NITheCS Winter Internship hosted at the University of Venda, this project evaluated models on discrimination, calibration, explainability, and subgroup fairness.
 </p>
 
 <p style="color: #5C3D2E; line-height: 1.8;">
-Key areas of investigation included the construction and interpretation of survival curves, the assessment
-of proportional hazards assumptions, and the comparison of model fit using AIC and likelihood ratio tests.
-The project applied these techniques to reliability datasets, demonstrating the practical application of
-survival analysis methods in engineering and industrial contexts. The work reinforced core competencies
-in lifetime data analysis and parametric inference that are directly transferable to actuarial survival
-modelling and biostatistical applications.
+All four models achieved similar discriminatory performance (AUC 0.817–0.829), but diverged meaningfully in calibration and interpretability. GAM showed the best raw calibration, while Random Forest was uniquely harmed by recalibration. SHAP analysis revealed general health, BMI, age, and blood pressure as consistently top predictors across all models. The project used <code>tidymodels</code>, <code>glmnet</code>, <code>mgcv</code>, <code>ranger</code>, <code>xgboost</code>, and <code>fastshap</code> in a fully reproducible <code>renv</code>-managed R workflow.
 </p>
 
 <div class="d-flex flex-wrap gap-2 mt-3">
-<span class="skill-pill" style="padding: .3rem .75rem; border-radius: .375rem; font-size: .8rem; font-weight: 500; background: rgba(201,149,93,.1); color: #8B6D3F; border: 1px solid rgba(201,149,93,.12);">Survival Analysis</span>
-<span class="skill-pill" style="padding: .3rem .75rem; border-radius: .375rem; font-size: .8rem; font-weight: 500; background: rgba(201,149,93,.1); color: #8B6D3F; border: 1px solid rgba(201,149,93,.12);">Lifetime Data</span>
 <span class="skill-pill" style="padding: .3rem .75rem; border-radius: .375rem; font-size: .8rem; font-weight: 500; background: rgba(201,149,93,.1); color: #8B6D3F; border: 1px solid rgba(201,149,93,.12);">R</span>
-<span class="skill-pill" style="padding: .3rem .75rem; border-radius: .375rem; font-size: .8rem; font-weight: 500; background: rgba(201,149,93,.1); color: #8B6D3F; border: 1px solid rgba(201,149,93,.12);">Failure Modelling</span>
+<span class="skill-pill" style="padding: .3rem .75rem; border-radius: .375rem; font-size: .8rem; font-weight: 500; background: rgba(201,149,93,.1); color: #8B6D3F; border: 1px solid rgba(201,149,93,.12);">tidymodels</span>
+<span class="skill-pill" style="padding: .3rem .75rem; border-radius: .375rem; font-size: .8rem; font-weight: 500; background: rgba(201,149,93,.1); color: #8B6D3F; border: 1px solid rgba(201,149,93,.12);">XGBoost</span>
+<span class="skill-pill" style="padding: .3rem .75rem; border-radius: .375rem; font-size: .8rem; font-weight: 500; background: rgba(201,149,93,.1); color: #8B6D3F; border: 1px solid rgba(201,149,93,.12);">SHAP</span>
+<span class="skill-pill" style="padding: .3rem .75rem; border-radius: .375rem; font-size: .8rem; font-weight: 500; background: rgba(201,149,93,.1); color: #8B6D3F; border: 1px solid rgba(201,149,93,.12);">Calibration</span>
+<span class="skill-pill" style="padding: .3rem .75rem; border-radius: .375rem; font-size: .8rem; font-weight: 500; background: rgba(201,149,93,.1); color: #8B6D3F; border: 1px solid rgba(201,149,93,.12);">Health Data</span>
 </div>
 </div>
+
+<div class="col-lg-5 p-4 p-lg-5" style="background: rgba(201,149,93,.03); border-left: 1px solid rgba(201,149,93,.08);">
+<h5 style="font-family: var(--om-font-body); font-weight: 700; margin-bottom: 1rem;">
+<i class="fas fa-folder-open me-2" style="color: #5C7A4F;"></i>Project Files
+</h5>
+
+<!-- PDF Viewer: Presentation -->
+<div class="pdf-viewer mb-3">
+<div class="pdf-viewer-header">
+<div class="pdf-title"><i class="fas fa-file-pdf"></i> Internship Presentation</div>
+<a href="assets/nithecs/presentation/NITHECS_Winter_2026_Presentation.pdf" download class="pdf-download"><i class="fas fa-download"></i> Download</a>
+</div>
+<iframe src="assets/nithecs/presentation/NITHECS_Winter_2026_Presentation.pdf" title="NITheCS Presentation"></iframe>
+</div>
+
+<!-- GitHub Link -->
+<div class="mt-3">
+<a href="https://github.com/odeymofokeng-wits/NiTheCS-internship-programme" target="_blank" class="btn btn-outline-dark btn-sm" style="border-color: rgba(201,149,93,.3); color: #5C3D2E;">
+<i class="fab fa-github me-2"></i>View on GitHub
+</a>
+</div>
+
+</div>
+</div>
+
 </div>
 </div>
 

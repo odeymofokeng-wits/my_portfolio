@@ -24,3 +24,5 @@ desktop.ini
 .vscode/
 *.swp
 *.swo
+
+**/*.quarto_ipynb
