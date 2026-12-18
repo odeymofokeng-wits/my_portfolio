@@ -422,7 +422,7 @@ All four models achieved similar discriminatory performance (AUC 0.817–0.829),
 
 <!-- Recognition note -->
 <p style="color: var(--om-ink-soft); font-size: .85rem; line-height: 1.7; margin-top: 1rem;">
-Certificate of Participation for the NITheCS Winter Internship 2026, held from 15 June to 3 July 2026. Sincere thanks to the academics and facilitators who supported the programme: Dr Ranwaha Tshifhiwa, Dr David Tshwane, Dr Rendani Netshikweta, Mr Lufuno Takalani, Dr Eric Maluta and Dr Lutendo Phuthu. More information about NITheCS at <a href="https://www.nithecs.org.za/" target="_blank" rel="noopener">www.nithecs.org.za</a>. More about the University of Venda at <a href="https://www.univen.ac.za/" target="_blank" rel="noopener">www.univen.ac.za</a>. More about Ongezwa Chasani's post at <a href="https://lnkd.in/p/dxGbW-Gz" a>. 
+Certificate of Participation for the NITheCS Winter Internship 2026, held from 15 June to 3 July 2026. Sincere thanks to the academics and facilitators who supported the programme: Dr Ranwaha Tshifhiwa, Dr David Tshwane, Dr Rendani Netshikweta, Mr Lufuno Takalani, Dr Eric Maluta and Dr Lutendo Phuthu. More information about NITheCS at <a href="https://www.nithecs.org.za/" target="_blank" rel="noopener">www.nithecs.org.za</a>. More about the University of Venda at <a href="https://www.univen.ac.za/" target="_blank" rel="noopener">www.univen.ac.za</a>. More about Ongezwa Chasani's post at <a href="https://lnkd.in/p/dxGbW-Gz" target="_blank" rel="noopener">LinkedIn</a>. 
 </p>
 
 </div>
