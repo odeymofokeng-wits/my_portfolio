@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.36">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -34,18 +37,19 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-a06763021a52c43c40a351ac8b799b8f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-dbc92dda8186f57fa2e333fbb71d6a9d.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-a06763021a52c43c40a351ac8b799b8f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-30e6299cfc54c99e6d12455ecc93afb7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4afeb8db88ad932d358c21de0c12e9f3.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-30e6299cfc54c99e6d12455ecc93afb7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-274f33919be7c064ed7de8aadd35fb25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-dc345c7be43b1f740bbd1844501944c1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-274f33919be7c064ed7de8aadd35fb25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a26b4abdac73d7c5d4d802fa5d88d8db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ac55522d779f1bf21524c52c47696d27.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-a26b4abdac73d7c5d4d802fa5d88d8db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -83,7 +87,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -106,6 +110,7 @@ ul.task-list li input[type="checkbox"] {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -135,13 +140,19 @@ ul.task-list li input[type="checkbox"] {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -235,6 +246,7 @@ ul.task-list li input[type="checkbox"] {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -249,15 +261,14 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">OM</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -291,18 +302,19 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content column-page" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -312,7 +324,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<div class="quarto-title-meta">
+<div class="quarto-title-meta column-page">
 
     
   
@@ -324,174 +336,333 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<style>
+  /* ---- Hide Quarto chrome ---- */
+  .quarto-title-block,
+  #title-block-header { display: none !important; }
+  #quarto-document-content { padding: 0 !important; }
+  main.content { padding-top: 0 !important; }
+
+  /* ---- Contact hero canvas ---- */
+  .contact-hero {
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-hero .contact-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .contact-hero > *:not(.contact-canvas) {
+    position: relative;
+    z-index: 1;
+  }
+</style>
 
 <!-- ====== CONTACT HERO ====== -->
-<section class="page-section reveal"> 
-<section class="page-section">
-<div class="container">
-<div class="row justify-content-center">
-<div class="col-lg-8">
+<section class="page-section reveal">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
 
-<div class="contact-section" style="margin-bottom: 3rem;">
-<h1 style="font-family: var(--om-font-heading); font-size: 2.5rem; font-weight: 800; margin-bottom: .5rem; position: relative; z-index: 1;">
-Let's Work Together
-</h1>
-<p style="font-size: 1.15rem; color: rgba(255,255,255,.85); max-width: 550px; margin: 0 auto 2rem; line-height: 1.7; position: relative; z-index: 1;">
-Available for data science, actuarial consulting, statistical research, and collaborative opportunities.
-</p>
+        <div class="contact-section contact-hero" style="margin-bottom: 3rem;">
+          <canvas class="contact-canvas" id="contactCanvas" aria-hidden="true"></canvas>
 
-<div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mb-4" style="position: relative; z-index: 1;">
-<a href="mailto:mofokengodey@gmail.com" class="contact-btn contact-btn-white">
-<i class="fas fa-envelope"></i> mofokengodey@gmail.com
-</a>
-<a href="tel:+27639633131" class="contact-btn contact-btn-outline">
-<i class="fas fa-phone"></i> +27 63 963 3131
-</a>
-</div>
+          <h1 style="font-family: var(--om-font-heading); font-size: 2.6rem; font-weight: 800; margin-bottom: .5rem;">
+            Get in Touch
+          </h1>
+          <p style="font-size: 1.15rem; color: rgba(255,255,255,.9); max-width: 580px; margin: 0 auto 2rem; line-height: 1.7;">
+            Open to research collaborations, methodological discussions, and questions about my work.
+          </p>
 
-<div class="d-flex justify-content-center gap-4" style="position: relative; z-index: 1;">
-<a href="https://www.linkedin.com/in/odey-mofokeng-94b043238/" target="_blank" style="font-size: 1.5rem; color: white;"><i class="fab fa-linkedin"></i></a>
-<a href="https://github.com/odeymofokeng-wits" target="_blank" style="font-size: 1.5rem; color: white;"><i class="fab fa-github"></i></a>
-</div>
-</div>
+          <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mb-4">
+            <a href="mailto:mofokengodey@gmail.com" class="contact-btn contact-btn-white">
+              <i class="fas fa-envelope"></i> mofokengodey@gmail.com
+            </a>
+            <a href="tel:+27639633131" class="contact-btn contact-btn-outline">
+              <i class="fas fa-phone"></i> +27 63 963 3131
+            </a>
+          </div>
 
-<!-- Contact Details Cards -->
-<div class="row g-4">
+          <div class="d-flex justify-content-center gap-4">
+            <a href="https://www.linkedin.com/in/odey-mofokeng-94b043238/" target="_blank" rel="noopener" style="font-size: 1.5rem; color: white;" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/odeymofokeng-wits" target="_blank" rel="noopener" style="font-size: 1.5rem; color: white;" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
 
-<div class="col-md-6">
-<div class="stat-card" style="text-align: left; padding: 2rem;">
-<div class="d-flex align-items-center gap-3 mb-3">
-<div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(30,58,138,.1); display: flex; align-items: center; justify-content: center;">
-<i class="fas fa-envelope" style="font-size: 1.2rem; color: var(--om-primary);"></i>
-</div>
-<div>
-<h4 style="font-family: var(--om-font-body); font-weight: 700; font-size: 1rem; margin: 0;" class="anchored">Email</h4>
-<p style="font-size: .9rem; color: #64748b; margin: 0;">Preferred contact method</p>
-</div>
-</div>
-<a href="mailto:mofokengodey@gmail.com" style="font-weight: 600; color: var(--om-primary); text-decoration: none; font-size: .95rem;">mofokengodey@gmail.com</a>
-</div>
-</div>
+        <!-- Ways to Connect -->
+        <div class="mt-5" style="background: var(--om-surface); border: 1px solid rgba(148,163,184,.18); border-radius: var(--om-radius-lg); padding: 2.5rem;">
+          <h3 style="font-family: var(--om-font-heading); font-size: 1.5rem; font-weight: 800; margin-bottom: 1.25rem;" class="anchored">
+            Ways to Connect
+          </h3>
+          <p style="line-height: 1.8; margin-bottom: 1.5rem;">
+            I am always open to research collaborations, methodological discussions, and questions about my work. If you would like to collaborate on a project, discuss statistical methods, or ask about anything on this site, feel free to reach out.
+          </p>
 
-<div class="col-md-6">
-<div class="stat-card" style="text-align: left; padding: 2rem;">
-<div class="d-flex align-items-center gap-3 mb-3">
-<div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(5,150,105,.1); display: flex; align-items: center; justify-content: center;">
-<i class="fas fa-phone" style="font-size: 1.2rem; color: #059669;"></i>
-</div>
-<div>
-<h4 style="font-family: var(--om-font-body); font-weight: 700; font-size: 1rem; margin: 0;" class="anchored">Phone</h4>
-<p style="font-size: .9rem; color: #64748b; margin: 0;">Available during business hours</p>
-</div>
-</div>
-<a href="tel:+27639633131" style="font-weight: 600; color: var(--om-primary); text-decoration: none; font-size: .95rem;">+27 63 963 3131</a>
-</div>
-</div>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div style="background: var(--om-surface-alt); border-radius: .75rem; padding: 1.25rem; text-align: center; height: 100%;">
+                <i class="fas fa-flask" style="font-size: 1.5rem; color: var(--om-primary); margin-bottom: .5rem;"></i>
+                <h5 style="font-family: var(--om-font-body); font-size: .95rem; font-weight: 700; margin: 0 0 .25rem;" class="anchored">Research Collaboration</h5>
+                <p style="font-size: .8rem; margin: 0;">Spatial statistics, geostatistics, survival analysis, model calibration.</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div style="background: var(--om-surface-alt); border-radius: .75rem; padding: 1.25rem; text-align: center; height: 100%;">
+                <i class="fas fa-comments" style="font-size: 1.5rem; color: var(--om-secondary); margin-bottom: .5rem;"></i>
+                <h5 style="font-family: var(--om-font-body); font-size: .95rem; font-weight: 700; margin: 0 0 .25rem;" class="anchored">Questions &amp; Discussion</h5>
+                <p style="font-size: .8rem; margin: 0;">Ask about any of my projects, methods, or code.</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div style="background: var(--om-surface-alt); border-radius: .75rem; padding: 1.25rem; text-align: center; height: 100%;">
+                <i class="fas fa-code-branch" style="font-size: 1.5rem; color: #7c3aed; margin-bottom: .5rem;"></i>
+                <h5 style="font-family: var(--om-font-body); font-size: .95rem; font-weight: 700; margin: 0 0 .25rem;" class="anchored">Code &amp; Reproducibility</h5>
+                <p style="font-size: .8rem; margin: 0;">Open to questions and contributions on my public repositories.</p>
+              </div>
+            </div>
+          </div>
+        </div>
 
-<div class="col-md-6">
-<div class="stat-card" style="text-align: left; padding: 2rem;">
-<div class="d-flex align-items-center gap-3 mb-3">
-<div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(59,130,246,.1); display: flex; align-items: center; justify-content: center;">
-<i class="fab fa-linkedin" style="font-size: 1.2rem; color: #3b82f6;"></i>
-</div>
-<div>
-<h4 style="font-family: var(--om-font-body); font-weight: 700; font-size: 1rem; margin: 0;" class="anchored">LinkedIn</h4>
-<p style="font-size: .9rem; color: #64748b; margin: 0;">Professional network &amp; updates</p>
-</div>
-</div>
-<a href="https://www.linkedin.com/in/odey-mofokeng-94b043238/" target="_blank" style="font-weight: 600; color: var(--om-primary); text-decoration: none; font-size: .95rem;">Odey Mofokeng</a>
-</div>
-</div>
+      </div>
+    </div>
 
-<div class="col-md-6">
-<div class="stat-card" style="text-align: left; padding: 2rem;">
-<div class="d-flex align-items-center gap-3 mb-3">
-<div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(124,58,237,.1); display: flex; align-items: center; justify-content: center;">
-<i class="fab fa-github" style="font-size: 1.2rem; color: #7c3aed;"></i>
-</div>
-<div>
-<h4 style="font-family: var(--om-font-body); font-weight: 700; font-size: 1rem; margin: 0;" class="anchored">GitHub</h4>
-<p style="font-size: .9rem; color: #64748b; margin: 0;">Code repositories &amp; portfolio</p>
-</div>
-</div>
-<a href="https://github.com/odeymofokeng-wits" target="_blank" style="font-weight: 600; color: var(--om-primary); text-decoration: none; font-size: .95rem;">odeymofokeng-wits</a>
-</div>
-</div>
-
-<div class="col-12">
-<div class="stat-card" style="text-align: left; padding: 2rem;">
-<div class="d-flex align-items-center gap-3 mb-3">
-<div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(245,158,11,.1); display: flex; align-items: center; justify-content: center;">
-<i class="fas fa-map-marker-alt" style="font-size: 1.2rem; color: #f59e0b;"></i>
-</div>
-<div>
-<h4 style="font-family: var(--om-font-body); font-weight: 700; font-size: 1rem; margin: 0;" class="anchored">Location</h4>
-<p style="font-size: .9rem; color: #64748b; margin: 0;">Based in Gauteng, South Africa</p>
-</div>
-</div>
-<span style="font-weight: 600; color: var(--om-primary); font-size: .95rem;">Lenasia South, Gauteng, South Africa</span>
-</div>
-</div>
-
-</div>
-
-<!-- What I'm Looking For -->
-<div class="mt-5" style="background: white; border: 1px solid rgba(148,163,184,.12); border-radius: var(--om-radius-lg); padding: 2.5rem;">
-<h3 style="font-family: var(--om-font-heading); font-size: 1.5rem; font-weight: 800; margin-bottom: 1.25rem;" class="anchored">
-What I'm Looking For
-</h3>
-<p style="color: #475569; line-height: 1.8; margin-bottom: 1.5rem;">
-I am actively seeking opportunities that leverage my combined expertise in actuarial science and 
-mathematical statistics. Whether it is a full-time role, a consulting engagement, or a research 
-collaboration, I am eager to apply my quantitative skills to challenging, real-world problems.
-</p>
-
-<div class="row g-3">
-<div class="col-md-4">
-<div style="background: #f8fafc; border-radius: .75rem; padding: 1.25rem; text-align: center;">
-<i class="fas fa-chart-bar" style="font-size: 1.5rem; color: var(--om-primary); margin-bottom: .5rem;"></i>
-<h5 style="font-family: var(--om-font-body); font-size: .95rem; font-weight: 700; margin: 0 0 .25rem;" class="anchored">Data Science</h5>
-<p style="font-size: .8rem; color: #64748b; margin: 0;">Predictive modelling, spatial analysis, ML</p>
-</div>
-</div>
-<div class="col-md-4">
-<div style="background: #f8fafc; border-radius: .75rem; padding: 1.25rem; text-align: center;">
-<i class="fas fa-calculator" style="font-size: 1.5rem; color: var(--om-secondary); margin-bottom: .5rem;"></i>
-<h5 style="font-family: var(--om-font-body); font-size: .95rem; font-weight: 700; margin: 0 0 .25rem;" class="anchored">Actuarial Consulting</h5>
-<p style="font-size: .8rem; color: #64748b; margin: 0;">Reserving, pricing, risk modelling</p>
-</div>
-</div>
-<div class="col-md-4">
-<div style="background: #f8fafc; border-radius: .75rem; padding: 1.25rem; text-align: center;">
-<i class="fas fa-flask" style="font-size: 1.5rem; color: #7c3aed; margin-bottom: .5rem;"></i>
-<h5 style="font-family: var(--om-font-body); font-size: .95rem; font-weight: 700; margin: 0 0 .25rem;" class="anchored">Statistical Research</h5>
-<p style="font-size: .8rem; color: #64748b; margin: 0;">Geostatistics, biostatistics, methodology</p>
-</div>
-</div>
-</div>
-</div>
-
-</div>
-</div>
-</div>
+            <!-- Quote -->
+        <div class="mt-5" style="text-align: center;">
+          <img src="assets/Isaac_Newton_quote.png" alt="Isaac Newton quote" style="max-width: 700px; width: 100%; height: auto; border-radius: var(--om-radius); display: inline-block;">
+        </div>
+  </div>
 </section>
 
+<script>
+(function () {
+  'use strict';
+
+  function initCanvas() {
+    var canvas = document.getElementById('contactCanvas');
+    if (!canvas) return;
+
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var W = 0, H = 0;
+    var layers = [];
+    var edges = [];
+    var pulses = [];
+
+    var LAYER_SIZES = [5, 7, 6, 3];
+
+    function resize() {
+      var rect = canvas.getBoundingClientRect();
+      W = Math.max(1, rect.width);
+      H = Math.max(1, rect.height);
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildNetwork();
+    }
+
+    function buildNetwork() {
+      layers = [];
+      edges = [];
+      pulses = [];
+
+      var padX = W * 0.12;
+      var padY = H * 0.18;
+      var usableW = W - padX * 2;
+      var usableH = H - padY * 2;
+
+      for (var l = 0; l < LAYER_SIZES.length; l++) {
+        var count = LAYER_SIZES[l];
+        var x = padX + (usableW * l) / (LAYER_SIZES.length - 1);
+        var layerNodes = [];
+        for (var i = 0; i < count; i++) {
+          var y = count === 1 ? H / 2 : padY + (usableH * i) / (count - 1);
+          y += (Math.random() - 0.5) * (usableH / count) * 0.25;
+          layerNodes.push({ x: x, y: y, r: 3 + Math.random() * 1.5, glow: 0 });
+        }
+        layers.push(layerNodes);
+      }
+
+      for (var l2 = 0; l2 < layers.length - 1; l2++) {
+        var a = layers[l2];
+        var b = layers[l2 + 1];
+        for (var i2 = 0; i2 < a.length; i2++) {
+          for (var j = 0; j < b.length; j++) {
+            if (Math.random() < 0.55) {
+              edges.push({
+                from: { layer: l2, index: i2 },
+                to: { layer: l2 + 1, index: j },
+                phase: Math.random() * Math.PI * 2,
+                weight: 0.25 + Math.random() * 0.5
+              });
+            }
+          }
+        }
+      }
+
+      for (var p = 0; p < 14; p++) spawnPulse();
+    }
+
+    function spawnPulse() {
+      if (!edges.length) return;
+      var e = edges[Math.floor(Math.random() * edges.length)];
+      pulses.push({
+        edge: e,
+        t: 0,
+        speed: 0.006 + Math.random() * 0.008,
+        size: 2 + Math.random() * 2
+      });
+    }
+
+    var time = 0;
+
+    function draw() {
+      time += 1;
+      ctx.clearRect(0, 0, W, H);
+
+      for (var i = 0; i < edges.length; i++) {
+        var e = edges[i];
+        var a = layers[e.from.layer][e.from.index];
+        var b = layers[e.to.layer][e.to.index];
+        if (!a || !b) continue;
+        var alpha = 0.05 + 0.06 * Math.sin(time * 0.02 + e.phase);
+        ctx.strokeStyle = 'rgba(255,255,255,' + (alpha + e.weight * 0.06) + ')';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+
+      for (var l = 0; l < layers.length; l++) {
+        for (var n = 0; n < layers[l].length; n++) {
+          var node = layers[l][n];
+          node.glow *= 0.96;
+          var r = node.r + node.glow * 4;
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,' + (0.55 + node.glow * 0.3) + ')';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, r + 2, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255,255,255,' + (0.12 + node.glow * 0.2) + ')';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      for (var p = pulses.length - 1; p >= 0; p--) {
+        var pulse = pulses[p];
+        pulse.t += pulse.speed;
+        if (pulse.t >= 1) {
+          var e2 = pulse.edge;
+          var target = layers[e2.to.layer][e2.to.index];
+          if (target) target.glow = Math.min(1, target.glow + 0.8);
+          pulses.splice(p, 1);
+          spawnPulse();
+          continue;
+        }
+        var ea = layers[pulse.edge.from.layer][pulse.edge.from.index];
+        var eb = layers[pulse.edge.to.layer][pulse.edge.to.index];
+        if (!ea || !eb) continue;
+        var px = ea.x + (eb.x - ea.x) * pulse.t;
+        var py = ea.y + (eb.y - ea.y) * pulse.t;
+
+        var g = ctx.createRadialGradient(px, py, 0, px, py, pulse.size * 3);
+        g.addColorStop(0, 'rgba(255,255,255,0.9)');
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(px, py, pulse.size * 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(px, py, pulse.size * 0.7, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.95)';
+        ctx.fill();
+      }
+    }
+
+    function loop() {
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    resize();
+    window.addEventListener('resize', function () {
+      clearTimeout(resize._t);
+      resize._t = setTimeout(resize, 150);
+    });
+
+    if (reduced) draw();
+    else loop();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCanvas);
+  } else {
+    initCanvas();
+  }
+})();
+</script>
 
 
-</section></main> <!-- /main -->
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -570,7 +741,8 @@ collaboration, I am eager to apply my quantitative skills to challenging, real-w
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -579,8 +751,69 @@ collaboration, I am eager to apply my quantitative skills to challenging, real-w
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -594,6 +827,7 @@ collaboration, I am eager to apply my quantitative skills to challenging, real-w
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -756,44 +990,54 @@ collaboration, I am eager to apply my quantitative skills to challenging, real-w
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -892,6 +1136,9 @@ collaboration, I am eager to apply my quantitative skills to challenging, real-w
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
@@ -902,48 +1149,23 @@ collaboration, I am eager to apply my quantitative skills to challenging, real-w
 <p>© 2026 Odey Mofokeng — Built with <a href="https://quarto.org">Quarto</a></p>
 </div>
     <div class="nav-footer-right">
-<p><a href="https://www.linkedin.com/in/odey-mofokeng-94b043238/" target="_blank" style="text-decoration:none;margin-right:0.75rem;"><i class="fab fa-linkedin" style="font-size:1.1rem;color:#7A6C5E;"></i></a> <a href="https://github.com/odeymofokeng-wits" target="_blank" style="text-decoration:none;"><i class="fab fa-github" style="font-size:1.1rem;color:#7A6C5E;"></i></a></p>
-</div>
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/odey-mofokeng-94b043238/">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/odeymofokeng-wits">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
   </div>
 </footer>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  document.body.classList.add('js-ready');
-  
-  document.querySelectorAll('.project-card, .animate-in, .reveal').forEach(el => {
-    el.classList.add('animate');
-  });
-  
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-  
-  document.querySelectorAll('.reveal, .animate-in').forEach(el => observer.observe(el));
-  
-  document.querySelectorAll('.gallery-item img, .lightbox-trigger').forEach(img => {
-    img.style.cursor = 'pointer';
-    img.addEventListener('click', function() {
-      const lightbox = document.createElement('div');
-      lightbox.className = 'lightbox-overlay';
-      lightbox.innerHTML = '<div class="lightbox-content"><img src="' + this.src + '" alt="' + (this.alt || '') + '"><button class="lightbox-close" aria-label="Close">&times;</button></div>';
-      document.body.appendChild(lightbox);
-      document.body.style.overflow = 'hidden';
-      requestAnimationFrame(() => lightbox.classList.add('active'));
-      const close = () => {
-        lightbox.classList.remove('active');
-        setTimeout(() => { lightbox.remove(); document.body.style.overflow = ''; }, 300);
-      };
-      lightbox.querySelector('.lightbox-close').addEventListener('click', close);
-      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) close(); });
-      document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); } });
-    });
-  });
-});
-</script>
 
 
 

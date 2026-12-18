@@ -1,22 +1,90 @@
 /*-- scss:defaults --*/
 
-/* Warm Espresso Dark Theme */
+/* ============================================================
+   Slate & Sky — Dark Theme (Deep)
+   ============================================================ */
 
- $primary: #D4856A;
- $secondary: #D4A853;
- $accent: #F5EDE3;
+/* Brand */
+$primary:   #7FB8FF;
+$secondary: #55C4B5;
+$accent:    #EDF3FA;
 
- $body-bg: #1A1210;
- $body-color: #E8DDD0;
+/* Page — pushed near-black */
+$body-bg:        #070B10;
+$body-color:     #EDF3FA;
+
+/* Typography */
+$font-family-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-family-monospace:  'JetBrains Mono', 'Fira Code', monospace;
+$headings-font-family:   'Playfair Display', Georgia, serif;
 
 /* Navbar */
- $navbar-bg: rgba(26, 18, 16, 0.88);
- $navbar-fg: #E8DDD0;
- $navbar-hl: #D4856A;
+$navbar-bg:    #05080C;
+$navbar-fg:    #EDF3FA;
+$navbar-hl:    #7FB8FF;
 
 /* Footer */
- $footer-bg: #0F0B09;
- $footer-fg: #7A6C5E;
+$footer-bg:    #04070A;
+$footer-fg:    #AEBBCB;
 
-/* Link colour */
- $link-color: #D4856A;
+/* Links */
+$link-color:        #7FB8FF;
+$link-hover-color:  #A5CEFF;
+$link-decoration:   none;
+$link-hover-decoration: underline;
+
+/* Code */
+$code-bg:           #080C12;
+$code-color:        #EDF3FA;
+$pre-bg:            #080C12;
+$pre-color:         #EDF3FA;
+$pre-border-color:  #1A2532;
+
+/* Borders & radii */
+$border-color:  #1A2532;
+$border-radius: .5rem;
+$border-radius-lg: .75rem;
+
+/* Dark mode (Bootstrap runtime variables) */
+$body-bg-dark:        #070B10;
+$body-color-dark:     #EDF3FA;
+$navbar-bg-dark:      #05080C;
+$navbar-fg-dark:      #EDF3FA;
+$navbar-hl-dark:      #7FB8FF;
+$footer-bg-dark:      #04070A;
+$footer-fg-dark:      #AEBBCB;
+$code-bg-dark:        #080C12;
+$code-color-dark:     #EDF3FA;
+$border-color-dark:   #1A2532;
+
+/*-- scss:rules --*/
+
+.quarto-title-block {
+  margin-bottom: 1rem;
+}
+
+.nav-footer {
+  border-top: 1px solid rgba(127, 184, 255, .18);
+  background: #04070A;
+}
+
+code:not(pre code) {
+  background: #0E1620;
+  color: #A5CEFF;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid #223247;
+}
+
+/* Reinforce the deep background across Quarto's wrappers */
+html,
+body {
+  background: #070B10 !important;
+  color: #EDF3FA !important;
+}
+
+#quarto-content,
+#quarto-document-content,
+main.content {
+  background: transparent;
+}

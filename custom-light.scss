@@ -1,22 +1,79 @@
 /*-- scss:defaults --*/
 
-/* Warm Terracotta Light Theme */
+/* ============================================================
+   Slate & Sky — Light-First Theme
+   Body: warm off-white · Surfaces: pure white
+   Accent: cool blue · Secondary: teal
+   ============================================================ */
 
- $primary: #B85C38;
- $secondary: #C9955D;
- $accent: #2D1B0E;
+/* Brand */
+$primary:   #2F6FB0;
+$secondary: #2A8C82;
+$accent:    #1B2430;
 
- $body-bg: #FAF6F1;
- $body-color: #2D1B0E;
+/* Page */
+$body-bg:        #F7F9FB;   /* lifted off-white, less grey than #F4F6F8 */
+$body-color:     #1B2430;
 
-/* Navbar */
- $navbar-bg: rgba(250, 246, 241, 0.88);
- $navbar-fg: #2D1B0E;
- $navbar-hl: #B85C38;
+/* Typography */
+$font-family-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-family-monospace:  'JetBrains Mono', 'Fira Code', monospace;
+$headings-font-family:   'Playfair Display', Georgia, serif;
 
-/* Footer */
- $footer-bg: #1C1412;
- $footer-fg: #9B8B78;
+/* Navbar — white on off-white, hairline divider */
+$navbar-bg:    #FFFFFF;
+$navbar-fg:    #1B2430;
+$navbar-hl:    #2F6FB0;
 
-/* Link colour */
- $link-color: #B85C38;
+/* Footer — deep slate, but not black */
+$footer-bg:    #1E2A38;
+$footer-fg:    #D6DEE8;
+
+/* Links */
+$link-color:        #2F6FB0;
+$link-hover-color:  #1F4E80;
+$link-decoration:   none;
+$link-hover-decoration: underline;
+
+/* Code blocks — light, not a dark slab */
+$code-bg:           #EEF2F7;
+$code-color:        #1B2430;
+$pre-bg:            #EEF2F7;
+$pre-color:         #1B2430;
+$pre-border-color:  #D9E1EA;
+
+/* Borders & radii */
+$border-color:  #DDE4EC;
+$border-radius: .5rem;
+$border-radius-lg: .75rem;
+
+/* Dark mode (Quarto maps these automatically) */
+$body-bg-dark:    #111820;   /* lifted from #0F1419 — less bottomless */
+$body-color-dark: #E8EEF4;
+$navbar-bg-dark:  #0D1319;
+$navbar-fg-dark:  #E8EEF4;
+$navbar-hl-dark:  #7FB8FF;
+$footer-bg-dark:  #0B1118;
+$footer-fg-dark:  #B9C5D4;
+$code-bg-dark:    #0E151E;
+$code-color-dark: #E8EEF4;
+$border-color-dark: #243040;
+
+/*-- scss:rules --*/
+
+/* Keep Quarto's content column a hair narrower so hero text breathes */
+.quarto-title-block { margin-bottom: 1rem; }
+
+/* Give the footer a little breathing room and a top border */
+.nav-footer {
+  border-top: 1px solid rgba(47, 111, 176, .15);
+}
+
+/* Make inline code on the light body pop just enough */
+code:not(pre code) {
+  background: #E9EEF4;
+  color: #1F4E80;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid #D9E1EA;
+}

@@ -10,7 +10,7 @@ title: "Projects"
 
 <div class="section-header">
 <h2>Research & Analytical Projects</h2>
-<p>A collection of my research, coursework, and competitive analysis projects — each demonstrating applied statistical thinking and technical execution in R.</p>
+<p>A collection of my research, coursework, and competitive analysis projects-each demonstrating applied statistical thinking and technical execution in R.</p>
 </div>
 
 <!-- ============================================================ -->
@@ -26,12 +26,13 @@ title: "Projects"
 <div class="col-lg-7 p-4 p-lg-5">
 <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
 <span class="card-tag" style="background: rgba(184,92,56,.1); color: var(--om-primary);">Spatial Statistics</span>
-<span class="card-tag" style="background: rgba(212,168,83,.1); color: #A0842E;"><i class="fas fa-trophy me-1"></i>1st Prize — SASA 2025</span>
-<span class="card-tag" style="background: rgba(92,154,79,.1); color: #3D6B30;">84% — Top Project</span>
+<span class="card-tag" style="background: rgba(212,168,83,.1); color: #A0842E;"><i class="fas fa-trophy me-1"></i>1st Prize - SASA 2025</span>
+<span class="card-tag" style="background: rgba(92,154,79,.1); color: #3D6B30;">84% - Top Project</span>
+<span class="card-tag" style="background: rgba(212,168,83,.1); color: #A0842E;"><i class="fas fa-medal me-1"></i>3rd Prize - SASA 2026</span>
 </div>
 
 <h3 style="font-family: var(--om-font-heading); font-size: 1.6rem; font-weight: 800;">
-Regression Kriging for Wastewater Surveillance
+SASA 2025 - Regression Kriging for Wastewater Surveillance
 </h3>
 
 <p style="color: #5C3D2E; line-height: 1.8; margin-top: 1rem;">
@@ -44,7 +45,7 @@ could achieve.
 </p>
 
 <p style="color: #5C3D2E; line-height: 1.8;">
-Scoring 84% — the top project in Mathematical Statistics Honours — the work was presented at the
+Scoring 84% - the top project in Mathematical Statistics Honours - the work was presented at the
 South African Statistical Association (SASA) Annual Conference where it earned First Prize for Best
 Poster. It also received the Peter Fridjhon Gold Medal for Best Honours Research Project in
 Mathematical Statistics. The project demonstrated proficiency in the full spatial modelling pipeline:
@@ -80,19 +81,190 @@ and spatial cross-validation using the R packages gstat, sp, and caret.
 <div class="gallery-grid" style="grid-template-columns: 1fr 1fr; gap: .75rem;">
 <div class="gallery-item">
 <img src="assets/kriging/kriging-map.jpeg" alt="Kriging Interpolation Map" class="lightbox-trigger">
-<div class="gallery-caption">Kriging Map</div>
+<div class="gallery-caption">Me presenting my research Poster</div>
 </div>
 <div class="gallery-item">
 <img src="assets/kriging/kriging-chart.png" alt="Variogram Chart" class="lightbox-trigger">
-<div class="gallery-caption">Variogram</div>
+<div class="gallery-caption">SASA 2025 Newsletter</div>
+</div>
+<div class="gallery-item">
+<img src="assets/kriging/Certificate_2025_SASA_Poster.jpg" alt="SASA 2025 Best Poster Certificate" class="lightbox-trigger">
+<div class="gallery-caption">SASA 2025 Best Poster Certificate</div>
 </div>
 </div>
 
 </div>
 </div>
 
-</div>
-</div>
+  </div>   <!-- end of existing card -->
+
+  <!-- ============================================================ -->
+  <!-- SASA 2026 -67th Annual Conference                            -->
+  <!-- ============================================================ -->
+  <div class="mt-4" style="background: var(--om-warm-white); border: 1px solid rgba(201,149,93,.1); border-radius: var(--om-radius-lg); overflow: hidden;">
+    <div style="height: 6px; background: linear-gradient(135deg, #7FB8FF, #55C4B5);"></div>
+    <div class="p-4 p-lg-5">
+      <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <span class="card-tag" style="background: rgba(212,168,83,.1); color: #A0842E;"><i class="fas fa-medal me-1"></i>3rd Prize - SASA Honours Competition 2025/26</span>
+        <span class="card-tag" style="background: rgba(127,184,255,.1); color: var(--om-primary);">67th Annual Conference</span>
+      </div>
+      <h3 style="font-family: var(--om-font-heading); font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem;">
+        SASA 2026 - Conference Presentation &amp; Award
+      </h3>
+      <p style="color: var(--om-ink-soft); line-height: 1.8; max-width: 760px;">
+        Presented the regression kriging research at the 67th South African Statistical Association Annual Conference (2026), where the project received <strong>Third Prize</strong> in the SASA Honours Competition 2025/26. The award was presented by SASA President <strong>Prof. Daniel Maposa</strong>. The conference also featured a creative statistical deck of cards by Raeesa Ganey Haffejee-a memorable addition to the event. More about SASA at <a href="https://www.sastat.org/" target="_blank" rel="noopener">sastat.org</a>.
+      </p>
+
+      <div class="row g-4 mt-2">
+
+        <!-- Left: presentation slides -->
+        <div class="col-lg-5">
+          <h5 style="font-family: var(--om-font-body); font-weight: 700; margin-bottom: 1rem;">
+            <i class="fas fa-microphone-lines me-2" style="color: var(--om-primary);"></i>Presentation
+          </h5>
+
+          <!-- Document card (no white blank iframe) -->
+          <a href="assets/kriging/main.pdf" target="_blank" rel="noopener" class="file-card" style="display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: var(--om-surface); border: 1px solid rgba(127,184,255,.15); border-radius: .75rem; text-decoration: none;">
+            <div style="width: 52px; height: 52px; border-radius: .5rem; background: rgba(192,57,43,.12); color: #C0392B; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;">
+              <i class="fas fa-file-pdf"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-weight: 600; color: var(--om-ink); margin-bottom: .15rem;">SASA 2026 Conference Presentation</div>
+              <div style="font-size: .82rem; color: var(--om-ink-muted);">Presentation slides · PDF · click to open</div>
+            </div>
+            <i class="fas fa-arrow-up-right-from-square" style="color: var(--om-primary);"></i>
+          </a>
+
+          <a href="assets/kriging/main.pdf" download style="display: inline-flex; align-items: center; gap: .5rem; margin-top: .75rem; padding: .5rem 1rem; border-radius: .5rem; background: transparent; color: var(--om-primary); border: 1px solid var(--om-primary); font-size: .82rem; font-weight: 600; text-decoration: none;">
+            <i class="fas fa-download"></i> Download slides
+          </a>
+        </div>
+
+        <!-- Right: photos -->
+        <div class="col-lg-7">
+          <h5 style="font-family: var(--om-font-body); font-weight: 700; margin-bottom: 1rem;">
+            <i class="fas fa-images me-2" style="color: var(--om-primary);"></i>Conference Photos
+          </h5>
+
+          <div class="gallery-grid" style="grid-template-columns: repeat(2, 1fr); gap: .75rem;">
+
+            <div class="gallery-item">
+              <img src="assets/kriging/Odey_M_SASA.jpg" alt="Odey Mofokeng at SASA 2026" class="lightbox-trigger">
+              <div class="gallery-caption">At SASA 2026</div>
+            </div>
+
+            <div class="gallery-item">
+              <img src="assets/kriging/Collect_award_SASA.jpg" alt="Receiving the award with SASA President Prof. Daniel Maposa" class="lightbox-trigger">
+              <div class="gallery-caption">With SASA President Prof. Daniel Maposa (left)</div>
+            </div>
+
+            <div class="gallery-item">
+              <img src="assets/kriging/Award_SASA.jpg" alt="SASA Honours Competition 3rd Prize Certificate" class="lightbox-trigger">
+              <div class="gallery-caption">3rd Prize Certificate</div>
+            </div>
+
+            <div class="gallery-item">
+              <img src="assets/kriging/kriging_card.jpg" alt="Kriging statistical card" class="lightbox-trigger">
+              <div class="gallery-caption">Kriging Card</div>
+            </div>
+
+            <div class="gallery-item">
+              <img src="assets/kriging/statistical_cards.jpg" alt="Creative statistical deck of cards by Raeesa Ganey Haffejee" class="lightbox-trigger">
+              <div class="gallery-caption">Statistical deck of cards by Raeesa Ganey Haffejee</div>
+            </div>
+
+            <div class="gallery-item">
+              <img src="assets/kriging/More_photos_SASA.jpg" alt="More SASA 2026 moments" class="lightbox-trigger">
+              <div class="gallery-caption">Conference Moments</div>
+            </div>
+
+            <div class="gallery-item">
+              <img src="assets/kriging/Newsletter_SASA.png" alt="SASA Newsletter feature" class="lightbox-trigger">
+              <div class="gallery-caption">SASA Newsletter Feature</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+<!-- ============================================================ -->
+  <!-- WITS FACULTY OF SCIENCE PRIZEGIVING 2026                      -->
+  <!-- ============================================================ -->
+  <div class="mt-4" style="background: var(--om-warm-white); border: 1px solid rgba(201,149,93,.1); border-radius: var(--om-radius-lg); overflow: hidden;">
+    <div style="height: 6px; background: linear-gradient(135deg, #B85C38, #D4A853);"></div>
+    <div class="p-4 p-lg-5">
+      <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <span class="card-tag" style="background: rgba(212,168,83,.1); color: #A0842E;"><i class="fas fa-trophy me-1"></i>Peter Fridjhon Gold Medal</span>
+        <span class="card-tag" style="background: rgba(184,92,56,.1); color: var(--om-primary);">Liberty Sandton City Voucher</span>
+        <span class="card-tag" style="background: rgba(127,184,255,.1); color: var(--om-primary);">48th Annual Prizegiving</span>
+      </div>
+      <h3 style="font-family: var(--om-font-heading); font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem;">
+        Wits Faculty of Science Prizegiving 2026
+      </h3>
+      <p style="color: var(--om-ink-soft); line-height: 1.8; max-width: 780px;">
+        I am deeply honoured to receive the Liberty Sandton City Voucher (Liberty Group South Africa) for Best Honours Mathematical Statistics Student and the Peter Fridjhon Gold Medal for Best Honours Research Project in Mathematical Statistics for 2025 at the 48th Annual Faculty of Science Prizegiving Ceremony, University of the Witwatersrand, on 13th May 2026.
+      </p>
+      <p style="color: var(--om-ink-soft); line-height: 1.8; max-width: 780px;">
+        This recognition affirms months of persistence through complex spatial modelling challenges and the value of pushing beyond conventional approaches. It has been a privilege to learn from lecturers who challenged my thinking and peers who made the solitary aspects of research feel manageable. This award belongs to that collective effort as much as to my own dedication.
+      </p>
+      <p style="color: var(--om-ink-soft); line-height: 1.8; max-width: 780px;">
+        Thank you to the Faculty of Science, Wits University, and everyone who supported this journey. I truly appreciate it.
+      </p>
+
+      <div class="gallery-grid" style="grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-top: 1.5rem;">
+        <div class="gallery-item">
+          <img src="assets/kriging/peter_award.jpg" alt="Peter Fridjhon Gold Medal" class="lightbox-trigger">
+          <div class="gallery-caption">Peter Fridjhon Gold Medal</div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/kriging/liberty_award.jpg" alt="Liberty Sandton City Voucher" class="lightbox-trigger">
+          <div class="gallery-caption">Liberty Sandton City Voucher</div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/kriging/Digital_Dome.jpg" alt="Digital Dome, Wits University" class="lightbox-trigger">
+          <div class="gallery-caption">The venue, Digital Dome</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SAADP EXECUTIVE DIRECTOR'S DIAMOND AWARD                      -->
+  <!-- ============================================================ -->
+  <div class="mt-4" style="background: var(--om-warm-white); border: 1px solid rgba(201,149,93,.1); border-radius: var(--om-radius-lg); overflow: hidden;">
+    <div style="height: 6px; background: linear-gradient(135deg, #7FB8FF, #A5CEFF);"></div>
+    <div class="p-4 p-lg-5">
+      <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <span class="card-tag" style="background: rgba(127,184,255,.1); color: var(--om-primary);"><i class="fas fa-gem me-1"></i>Executive Director's Diamond Award</span>
+        <span class="card-tag" style="background: rgba(184,92,56,.1); color: var(--om-primary);">SAADP</span>
+      </div>
+      <h3 style="font-family: var(--om-font-heading); font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem;">
+        SAADP Executive Director's Diamond Award
+      </h3>
+      <p style="color: var(--om-ink-soft); line-height: 1.8; max-width: 780px;">
+        The SAADP Awards may be over, but the celebration of excellence continues. I was named a recipient of the Executive Director's Diamond Award, which recognises exceptional academic achievement, dedication and commitment to excellence. The award celebrates students who continue to raise the bar and inspire others through their achievements.
+      </p>
+      <p style="color: var(--om-ink-soft); line-height: 1.8; max-width: 780px;">
+        SAADP, Nurturing Potential for Greatness.
+      </p>
+
+      <div class="gallery-grid" style="grid-template-columns: repeat(2, 1fr); gap: .75rem; margin-top: 1.5rem;">
+        <div class="gallery-item">
+          <img src="assets/kriging/Diamond.jpg" alt="SAADP Executive Director's Diamond Award" class="lightbox-trigger">
+          <div class="gallery-caption">Executive Director's Diamond Award</div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/kriging/Cerficicate_Diamond.jpg" alt="Diamond Award Certificate" class="lightbox-trigger">
+          <div class="gallery-caption">Certificate</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>   <!-- end #regression-kriging -->
 
 <!-- ============================================================ -->
 <!-- PROJECT 2: ASA DataFest                                       -->
@@ -124,7 +296,7 @@ academic and industry judges.
 Based on strong performance in the 2025 competition, I was selected as a Facilitator for ASA
 DataFest 2026, where I mentor participating teams and guide data analysis workflows. This role
 involves supporting students through the analytical process, helping them navigate methodological
-choices, and fostering collaborative problem-solving — skills that directly complement my tutoring
+choices, and fostering collaborative problem-solving-skills that directly complement my tutoring
 experience in Mathematical Statistics at Wits.
 </p>
 
@@ -161,7 +333,20 @@ experience in Mathematical Statistics at Wits.
 <img src="assets/datafest/Day 3_Group_photo.jpg" alt="Day 3 Group Photo" class="lightbox-trigger">
 <div class="gallery-caption">Group Photo</div>
 </div>
+<div class="gallery-item">
+<img src="assets/datafest/ASA_facil_photo1.jpg" alt="ASA DataFest 2026 Facilitators" class="lightbox-trigger">
+<div class="gallery-caption">Facilitators 2026</div>
 </div>
+<div class="gallery-item">
+<img src="assets/datafest/Facil_photo2.jpg" alt="ASA DataFest 2026 Facilitator Team" class="lightbox-trigger">
+<div class="gallery-caption">Facilitator Team</div>
+</div>
+</div>
+
+<!-- Facilitator 2026 note -->
+<p style="color: var(--om-ink-soft); font-size: .85rem; line-height: 1.7; margin-top: 1rem;">
+The second ASA DataFest in South Africa was again jointly hosted by the School of Statistics and Actuarial Science at the University of the Witwatersrand and the Department of Statistics at the University of Pretoria, with funding from the DSTI-NRF Centre of Excellence in Mathematical and Statistical Sciences and the Department of Statistics at the University of Pretoria. As a 2025 participant, I returned as a facilitator in 2026, sharing my experience with students and supporting teams throughout the analysis period. Thanks to fellow organisers Yoko Chhana, Nothabo Ndebele, Inger Fabris-Rotelli, Raeesa Docrat and Najmeh Nakhaeirad, and to my fellow 2025 participants turned facilitators: Rachel Lock, Itesiwaju Babalola, Michael Tankle, Munyaradzi Ndumeya, and myself. A special moment was linking with colleagues at Imperial College London and the University of Leeds to share experiences across institutions.
+</p>
 
 </div>
 </div>
@@ -226,6 +411,20 @@ All four models achieved similar discriminatory performance (AUC 0.817–0.829),
 </a>
 </div>
 
+<!-- Certificate of Participation -->
+<div class="pdf-viewer mt-3">
+<div class="pdf-viewer-header">
+<div class="pdf-title"><i class="fas fa-file-pdf"></i> Certificate of Participation</div>
+<a href="assets/nithecs/Internship_Certificate.pdf" download class="pdf-download"><i class="fas fa-download"></i> Download</a>
+</div>
+<iframe src="assets/nithecs/Internship_Certificate.pdf" title="NITheCS Certificate of Participation"></iframe>
+</div>
+
+<!-- Recognition note -->
+<p style="color: var(--om-ink-soft); font-size: .85rem; line-height: 1.7; margin-top: 1rem;">
+Certificate of Participation for the NITheCS Winter Internship 2026, held from 15 June to 3 July 2026. Sincere thanks to the academics and facilitators who supported the programme: Dr Ranwaha Tshifhiwa, Dr David Tshwane, Dr Rendani Netshikweta, Mr Lufuno Takalani, Dr Eric Maluta and Dr Lutendo Phuthu. More information about NITheCS at <a href="https://www.nithecs.org.za/" target="_blank" rel="noopener">www.nithecs.org.za</a>. More about the University of Venda at <a href="https://www.univen.ac.za/" target="_blank" rel="noopener">www.univen.ac.za</a>. More about Ongezwa Chasani's post at <a href="https://lnkd.in/p/dxGbW-Gz" a>. 
+</p>
+
 </div>
 </div>
 
@@ -247,7 +446,7 @@ All four models achieved similar discriminatory performance (AUC 0.817–0.829),
 </div>
 
 <h3 style="font-family: var(--om-font-heading); font-size: 1.6rem; font-weight: 800;">
-Applied Sampling Project — EV Adoption
+Applied Sampling Project - EV Adoption
 </h3>
 
 <p style="color: #5C3D2E; line-height: 1.8; margin-top: 1rem;">
@@ -294,69 +493,211 @@ scenarios.
 </div>
 </div>
 
+</div>
+
 <!-- ============================================================ -->
-<!-- PROJECT 5: Biostatistics                                      -->
+<!-- PROJECT 5: Masters Presentation                               -->
 <!-- ============================================================ -->
-<div id="biostatistics" class="mb-5" style="scroll-margin-top: 5rem;">
-<div style="background: var(--om-warm-white); border: 1px solid rgba(201,149,93,.1); border-radius: var(--om-radius-lg); overflow: hidden;">
-<div style="height: 6px; background: linear-gradient(135deg, #6B705C, #A5A58D);"></div>
+<div id="masters-presentation" class="mb-5" style="scroll-margin-top: 5rem;">
+<div style="background: var(--om-warm-white); border: 1px solid rgba(127,184,255,.15); border-radius: var(--om-radius-lg); overflow: hidden;">
+<div style="height: 6px; background: linear-gradient(135deg, #1F4E80, #5B93CC);"></div>
 
 <div class="row g-0">
 <div class="col-lg-7 p-4 p-lg-5">
 <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
-<span class="card-tag" style="background: rgba(107,112,92,.1); color: #6B705C;">Health Data</span>
-<span class="card-tag" style="background: rgba(148,163,184,.1); color: #8B7355;">Coursework</span>
+<span class="card-tag" style="background: rgba(47,111,176,.12); color: var(--om-primary);">MSc Research</span>
+<span class="card-tag" style="background: rgba(42,140,130,.12); color: var(--om-gold);">In Progress</span>
 </div>
 
 <h3 style="font-family: var(--om-font-heading); font-size: 1.6rem; font-weight: 800;">
-Biostatistics Application — Treatment-Dependent Censoring
+Multidimensional Climate Risk Scorecard: A Bayesian Spatial Copula Framework
 </h3>
 
-<p style="color: #5C3D2E; line-height: 1.8; margin-top: 1rem;">
-Statistical analysis of health and biological data applying appropriate biostatistical methods to draw
-meaningful conclusions. This project examined the impact of treatment-dependent censoring on survival
-analysis, a critical issue in clinical trials where patients receiving different treatments may have
-systematically different patterns of dropout and loss to follow-up.
+<p style="line-height: 1.8; margin-top: 1rem;">
+This MSc dissertation builds a multidimensional climate risk scorecard for insurance pricing and sustainability strategy in KwaZulu-Natal. The framework treats vulnerability as a latent variable, combining Bayesian spatial modelling with copula dependence structures to capture tail dependence between physical hazards and social fragility across KZN municipalities.
 </p>
 
-<p style="color: #5C3D2E; line-height: 1.8;">
-The analysis employed techniques to assess bias introduced by informative censoring and explored
-adjustment methods including inverse probability of censoring weighting (IPCW) and sensitivity
-analyses. By comparing naive survival estimates with censoring-adjusted estimates, the project
-demonstrated the practical consequences of ignoring treatment-dependent censoring in medical studies
-and provided a framework for robust inference under non-ignorable missingness mechanisms.
+<p style="line-height: 1.8;">
+The presentation snapshot below was prepared for the Masters research programme and outlines the problem statement, methodology, and the Bayesian spatial copula structure used to produce probabilistic risk scores.
 </p>
 
 <div class="d-flex flex-wrap gap-2 mt-3">
-<span class="skill-pill" style="padding: .3rem .75rem; border-radius: .375rem; font-size: .8rem; font-weight: 500; background: rgba(201,149,93,.1); color: #8B6D3F; border: 1px solid rgba(201,149,93,.12);">Biostatistics</span>
-<span class="skill-pill" style="padding: .3rem .75rem; border-radius: .375rem; font-size: .8rem; font-weight: 500; background: rgba(201,149,93,.1); color: #8B6D3F; border: 1px solid rgba(201,149,93,.12);">Health Data</span>
-<span class="skill-pill" style="padding: .3rem .75rem; border-radius: .375rem; font-size: .8rem; font-weight: 500; background: rgba(201,149,93,.1); color: #8B6D3F; border: 1px solid rgba(201,149,93,.12);">Survival Analysis</span>
+<span class="skill-pill" style="padding: .3rem .75rem; border-radius: .375rem; font-size: .8rem; font-weight: 500; background: rgba(201,149,93,.1); color: #8B6D3F; border: 1px solid rgba(201,149,93,.12);">Bayesian Spatial</span>
+<span class="skill-pill" style="padding: .3rem .75rem; border-radius: .375rem; font-size: .8rem; font-weight: 500; background: rgba(201,149,93,.1); color: #8B6D3F; border: 1px solid rgba(201,149,93,.12);">Copulas</span>
+<span class="skill-pill" style="padding: .3rem .75rem; border-radius: .375rem; font-size: .8rem; font-weight: 500; background: rgba(201,149,93,.1); color: #8B6D3F; border: 1px solid rgba(201,149,93,.12);">Climate Risk</span>
+<span class="skill-pill" style="padding: .3rem .75rem; border-radius: .375rem; font-size: .8rem; font-weight: 500; background: rgba(201,149,93,.1); color: #8B6D3F; border: 1px solid rgba(201,149,93,.12);">Insurance Pricing</span>
 <span class="skill-pill" style="padding: .3rem .75rem; border-radius: .375rem; font-size: .8rem; font-weight: 500; background: rgba(201,149,93,.1); color: #8B6D3F; border: 1px solid rgba(201,149,93,.12);">R</span>
 </div>
 </div>
 
 <div class="col-lg-5 p-4 p-lg-5" style="background: rgba(201,149,93,.03); border-left: 1px solid rgba(201,149,93,.08);">
 <h5 style="font-family: var(--om-font-body); font-weight: 700; margin-bottom: 1rem;">
-<i class="fas fa-folder-open me-2" style="color: #6B705C;"></i>Project File
+<i class="fas fa-folder-open me-2" style="color: var(--om-primary);"></i>Masters Snapshot
 </h5>
 
-<!-- PDF Viewer -->
-<div class="pdf-viewer">
+<!-- PDF Viewer: Masters presentation -->
+<div class="pdf-viewer mb-3">
 <div class="pdf-viewer-header">
-<div class="pdf-title"><i class="fas fa-file-pdf"></i> Presentation Slides</div>
-<a href="assets/course_mini_projects/biostatistics/biostatistics_mini_slides.pdf" download class="pdf-download"><i class="fas fa-download"></i> Download</a>
+<div class="pdf-title"><i class="fas fa-file-pdf"></i> Masters Presentation</div>
+<a href="assets/masters/masterspresentation.pdf" download class="pdf-download"><i class="fas fa-download"></i> Download</a>
 </div>
-<iframe src="assets/course_mini_projects/biostatistics/biostatistics_mini_slides.pdf" title="Biostatistics Slides"></iframe>
-</div>
-
-</div>
+<iframe src="assets/masters/masterspresentation.pdf" title="Masters Presentation"></iframe>
 </div>
 
 </div>
 </div>
 
 </div>
+</div>
+
 </section>
 
 ```
 
+
+```{=html}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  if (typeof pdfjsLib === 'undefined') return;
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  function upgradeViewer(viewer) {
+    if (viewer.dataset.pdfUpgraded === '1') return;
+
+    var iframe = viewer.querySelector('iframe');
+    if (!iframe) return;
+    var src = iframe.getAttribute('src');
+    if (!src) return;
+
+    var titleEl = viewer.querySelector('.pdf-title');
+    var titleText = titleEl ? titleEl.textContent.trim() : 'Document';
+
+    var card = document.createElement('div');
+    card.className = 'pdf-preview-card';
+    var link = document.createElement('a');
+    link.className = 'pdf-preview-thumb';
+    link.href = src;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.setAttribute('aria-label', 'Open ' + titleText + ' in a new tab');
+
+    var loading = document.createElement('span');
+    loading.className = 'pdf-preview-loading';
+    loading.setAttribute('role', 'status');
+    loading.textContent = 'Loading preview…';
+
+    var canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+
+    var openLabel = document.createElement('span');
+    openLabel.className = 'pdf-preview-open';
+    openLabel.innerHTML = '<i class="fas fa-up-right-from-square" aria-hidden="true"></i> Open';
+
+    link.appendChild(loading);
+    link.appendChild(canvas);
+    link.appendChild(openLabel);
+    card.appendChild(link);
+
+    iframe.replaceWith(card);
+    viewer.dataset.pdfUpgraded = '1';
+
+    var ctx = canvas.getContext('2d');
+    if (!ctx) {
+      loading.textContent = 'Preview unavailable. Use the document links above to open or download the PDF.';
+      return;
+    }
+
+    pdfjsLib.getDocument(src).promise
+      .then(function (pdf) { return pdf.getPage(1); })
+      .then(function (page) {
+        var containerWidth = link.clientWidth || 600;
+        var baseViewport = page.getViewport({ scale: 1 });
+        var scale = containerWidth / baseViewport.width;
+        var pixelRatio = window.devicePixelRatio || 1;
+        var viewport = page.getViewport({ scale: scale * pixelRatio });
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        canvas.style.width = '100%';
+        canvas.style.height = 'auto';
+        return page.render({ canvasContext: ctx, viewport: viewport }).promise;
+      })
+      .then(function () {
+        loading.style.display = 'none';
+        canvas.style.display = 'block';
+      })
+      .catch(function (error) {
+        console.error('Unable to render PDF preview:', error);
+        loading.textContent = 'Preview unavailable. Use the document links above to open or download the PDF.';
+      });
+  }
+
+  function run() {
+    document.querySelectorAll('.pdf-viewer').forEach(upgradeViewer);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+</script>
+
+<style>
+  .pdf-preview-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: .75rem;
+    overflow: hidden;
+    background: var(--om-surface);
+    border: 1px solid rgba(127,184,255,.15);
+  }
+  .pdf-preview-thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 8.5 / 11;
+    background: #0A0F15;
+    overflow: hidden;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .pdf-preview-thumb canvas {
+    display: none;
+    width: 100% !important;
+    height: auto !important;
+  }
+  .pdf-preview-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--om-ink-muted);
+    font-size: .82rem;
+    background: #0A0F15;
+  }
+  .pdf-preview-open {
+    position: absolute;
+    top: .6rem; right: .6rem;
+    padding: .3rem .65rem;
+    border-radius: .5rem;
+    background: rgba(127,184,255,.92);
+    color: #071018;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    opacity: 0;
+    transition: opacity .2s ease;
+    pointer-events: none;
+  }
+  .pdf-preview-thumb:hover .pdf-preview-open { opacity: 1; }
+</style>
+```

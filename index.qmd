@@ -1,242 +1,900 @@
 ---
 title: ""
-listing: false
+page-layout: full
 ---
 
 ```{=html}
+<link rel="stylesheet" href="styles.css">
 
+<style>
+  /* ---- Quarto chrome off ---- */
+  .quarto-title-block,
+  #title-block-header { display: none !important; }
+  #quarto-document-content { padding: 0 !important; }
+  main.content { padding-top: 0 !important; }
 
-<!-- ====== HERO SECTION ====== -->
-<div class="hero-section">
-<div class="hero-content container">
+  /* ---- Kill the muted CSS ambient, canvas replaces it ---- */
+  body::before { display: none !important; }
 
-<div class="row align-items-center g-5">
+  /* ---- Hero canvas and overlays ---- */
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .hero-section .hero-content { position: relative; z-index: 2; }
 
-<!-- Left: Text -->
-<div class="col-lg-7">
+  .hero-r2-pill { position: absolute; bottom: 1.5rem; right: 1.5rem; z-index: 3; }
+  @media (max-width: 768px) { .hero-r2-pill { bottom: .75rem; right: .75rem; } }
 
-<div class="hero-badge animate-in">
-<span class="pulse-dot"></span>
-Available for Opportunities
+  /* ---- Ticker ---- */
+  .ticker__track { gap: 0 !important; }
+  .ticker__track > span { padding-right: 3rem; gap: 0 !important; }
+
+  /* ---- Progress bar sits above grain ---- */
+  #readingProgress { z-index: 10001; }
+
+  /* ---- Hero stat cards: tighter on mobile ---- */
+  @media (max-width: 991px) {
+    .hero-section .stat-card { padding: 1.25rem 1rem; }
+    .hero-section .stat-value { font-size: 1.8rem; }
+  }
+</style>
+
+<!-- ============ READING PROGRESS ============ -->
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- ============ HERO ============ -->
+<section class="hero-section" id="heroSection">
+  <canvas class="hero-canvas" id="statCanvas" aria-hidden="true"></canvas>
+
+  <div class="live-pill hero-r2-pill" title="Live OLS regression on the drifting data">
+    <span class="dot"></span>
+    <i class="fas fa-chart-line"></i>
+    <span style="color: var(--om-ink-muted);">live OLS</span>
+    <span class="sep">·</span>
+    <span>R² = <span id="r2Value">0.000</span></span>
+  </div>
+
+  <div class="hero-content container">
+    <div class="row align-items-center g-5">
+
+      <!-- Left -->
+      <div class="col-lg-7">
+
+        <div class="d-flex flex-wrap gap-2 mb-3 animate-in animate">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            Open to research collaboration
+          </div>
+          <a class="live-pill" href="about.qmd" title="Current focus">
+            <span class="dot"></span>
+            <i class="fas fa-flask"></i>
+            <span>MSc in progress</span>
+            <span class="sep">·</span>
+            <span>Wits</span>
+          </a>
+        </div>
+
+        <div class="font-mono mb-3 animate-in animate animate-delay-1"
+             style="font-size: .9rem; color: var(--om-ink-muted);">
+          <span style="color: var(--om-primary);">$</span>
+          <span id="typewriter" class="type-cursor"></span>
+        </div>
+
+        <h1 class="display-3 fw-bold mb-3 animate-in animate animate-delay-1"
+            style="font-family: var(--om-font-heading); line-height: 1.05;">
+          Odey <span class="gradient-text">Mofokeng</span>
+        </h1>
+
+        <p class="fs-4 mb-2 animate-in animate animate-delay-2"
+           style="font-weight: 500; color: var(--om-primary);">
+          Actuarial Science &amp; Mathematical Statistics Graduate
+        </p>
+
+        <p class="mb-4 animate-in animate animate-delay-3"
+           style="max-width: 540px; color: var(--om-ink-soft); font-size: 1.05rem; line-height: 1.7;">
+          Turning complex spatial and statistical data into decisions. Fluent in
+          <strong>R</strong>, <strong>SQL</strong>, and <strong>predictive modelling</strong>,
+          with award-winning research in geostatistics and actuarial science.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3 mb-4 animate-in animate animate-delay-4">
+          <a href="projects.qmd" class="btn-primary-custom">
+            View Projects <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="contact.qmd" class="btn-outline-custom">
+            Get in Touch
+          </a>
+        </div>
+
+        <div class="d-flex align-items-center flex-wrap gap-4 mt-3 animate-in animate animate-delay-4"
+             style="color: var(--om-ink-muted);">
+          <a href="https://www.linkedin.com/in/odey-mofokeng-94b043238/" target="_blank" rel="noopener"
+             style="font-size: 1.4rem; color: var(--om-ink-muted);" aria-label="LinkedIn">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a href="https://github.com/odeymofokeng-wits" target="_blank" rel="noopener"
+             style="font-size: 1.4rem; color: var(--om-ink-muted);" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="mailto:mofokengodey@gmail.com"
+             style="font-size: 1.4rem; color: var(--om-ink-muted);" aria-label="Email">
+            <i class="fas fa-envelope"></i>
+          </a>
+          <span style="font-size: .9rem;">
+            <i class="fas fa-location-dot me-1"></i> Johannesburg, Gauteng
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Right: stat cards with counters -->
+      <div class="col-lg-5 animate">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="stat-card">
+              <div class="stat-value counter" data-target="7" data-decimals="0"
+                   style="color: var(--om-primary);">7</div>
+              <div class="stat-label">Actuarial Exams</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="stat-card">
+              <div class="stat-value counter" data-target="2" data-decimals="0"
+                   style="color: var(--om-secondary);">2</div>
+              <div class="stat-label">SASA Prizes</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="stat-card">
+              <div class="stat-value" style="color: var(--om-blue);">MSc</div>
+              <div class="stat-label">In Progress</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="stat-card">
+              <div class="stat-value counter" data-target="84" data-decimals="0"
+                   data-suffix="%" style="color: var(--om-sage);">84%</div>
+              <div class="stat-label">Honours Project</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>Geostatistics · Kriging · R · tidyverse · Bayesian Inference · Survival Analysis · Python · scipy · SQL · Monte Carlo · Time Series · Spatial Statistics · Actuarial Science · Data Visualisation ·</span>
+    <span>Geostatistics · Kriging · R · tidyverse · Bayesian Inference · Survival Analysis · Python · scipy · SQL · Monte Carlo · Time Series · Spatial Statistics · Actuarial Science · Data Visualisation ·</span>
+  </div>
 </div>
 
-<h1 class="display-3 fw-bold mt-3 mb-3 animate-in animate-delay-1" style="font-family: var(--om-font-heading); line-height: 1.1;">
-Odey <span class="gradient-text">Mofokeng</span>
-</h1>
-
-<p class="fs-4 mb-2 animate-in animate-delay-2" style="font-weight: 500; color: var(--om-primary);">
-Actuarial Science & Mathematical Statistics Graduate
-</p>
-
-<p class="mb-4 animate-in animate-delay-3" style="max-width: 540px; color: #7A6C5E; font-size: 1.1rem; line-height: 1.7;">
-Transforming complex spatial and statistical data into actionable insights.
-Expert in <strong>R</strong>, <strong>SQL</strong>, and <strong>predictive modelling</strong> with award-winning research experience
-in geostatistics and actuarial science.
-</p>
-
-<div class="d-flex flex-wrap gap-3 mb-4 animate-in animate-delay-4">
-<a href="projects.qmd" class="btn-primary-custom">
-View Projects <i class="fas fa-arrow-right"></i>
-</a>
-<a href="contact.qmd" class="btn-outline-custom">
-Get in Touch
-</a>
-</div>
-
-<div class="d-flex align-items-center gap-4 mt-3 animate-in animate-delay-4" style="color: #8B7355;">
-<a href="https://www.linkedin.com/in/odey-mofokeng-94b043238/" target="_blank" style="font-size: 1.4rem; color: #8B7355;" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-<a href="https://github.com/odeymofokeng-wits" target="_blank" style="font-size: 1.4rem; color: #8B7355;" aria-label="GitHub"><i class="fab fa-github"></i></a>
-<a href="mailto:mofokengodey@gmail.com" style="font-size: 1.4rem; color: #8B7355;" aria-label="Email"><i class="fas fa-envelope"></i></a>
-<span style="font-size: .9rem;">📍 Lenasia South, Gauteng</span>
-</div>
-
-</div>
-
-<!-- Right: Stats Cards -->
-<div class="col-lg-5">
-<div class="row g-3">
-<div class="col-6">
-<div class="stat-card">
-<div class="stat-value" style="color: var(--om-primary);">7</div>
-<div class="stat-label">Actuarial Exams</div>
-</div>
-</div>
-<div class="col-6">
-<div class="stat-card">
-<div class="stat-value" style="color: var(--om-secondary);">1st</div>
-<div class="stat-label">SASA Prize</div>
-</div>
-</div>
-<div class="col-6">
-<div class="stat-card">
-<div class="stat-value" style="color: #7c3aed;">MSc</div>
-<div class="stat-label">In Progress</div>
-</div>
-</div>
-<div class="col-6">
-<div class="stat-card">
-<div class="stat-value" style="color: #5C9A4F;">84%</div>
-<div class="stat-label">Honours Project</div>
-</div>
-</div>
-</div>
-</div>
-
-</div>
-</div>
-</div>
-
-<!-- ====== FEATURED PROJECTS PREVIEW ====== -->
+<!-- ============ FEATURED WORK ============ -->
 <section class="page-section reveal">
-<div class="container">
+  <div class="container">
 
-<div class="section-header">
-<h2>Featured Work</h2>
-<p>A selection of my research and analytical projects spanning geostatistics, survival analysis, and survey methodology.</p>
-</div>
+    <div class="section-header">
+      <h2>Featured Work</h2>
+      <p>Research and analytical projects spanning geostatistics, survival analysis, and survey methodology.</p>
+    </div>
 
-<div class="project-grid">
+    <div class="project-grid">
 
-<!-- Project 1 -->
-<div class="project-card">
-<div class="card-header gradient-blue">
-<i class="fas fa-map-marked-alt"></i>
-</div>
-<div class="card-body">
-<div class="d-flex justify-content-between align-items-start mb-2">
-<span class="card-tag" style="background: rgba(184,92,56,.1); color: var(--om-primary);">Spatial Statistics</span>
-<span style="color: var(--om-secondary);"><i class="fas fa-trophy"></i></span>
-</div>
-<h3 class="card-title">Regression Kriging for Wastewater Surveillance</h3>
-<p class="card-desc">Honours research project analysing spatial wastewater data using geostatistical modelling in R. Awarded 1st Prize at SASA Conference and the Peter Fridjhon Gold Medal.</p>
-<div class="card-skills">
-<span class="skill-pill">R</span>
-<span class="skill-pill">Geostatistics</span>
-<span class="skill-pill">Kriging</span>
-</div>
-<a href="projects.qmd#regression-kriging" class="card-link">View Project <i class="fas fa-arrow-right"></i></a>
-</div>
-</div>
+      <div class="project-card animate">
+        <div class="card-header gradient-blue"><i class="fas fa-map-marked-alt"></i></div>
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="card-num">01</div>
+            <span class="tag">Spatial Statistics</span>
+          </div>
+          <h3 class="card-title">Regression Kriging for Wastewater Surveillance</h3>
+          <p class="card-desc">Honours research analysing spatial wastewater data with geostatistical modelling in R. Awarded 1st Prize at SASA 2025, 3rd Prize at SASA 2026, and the Peter Fridjhon Gold Medal.</p>
+          <div class="card-skills">
+            <span class="skill-pill">R</span>
+            <span class="skill-pill">Geostatistics</span>
+            <span class="skill-pill">Kriging</span>
+          </div>
+          <a href="projects.qmd#regression-kriging" class="card-link">
+            View Project <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
 
-<!-- Project 2 -->
-<div class="project-card">
-<div class="card-header gradient-purple">
-<i class="fas fa-chart-line"></i>
-</div>
-<div class="card-body">
-<div class="d-flex justify-content-between align-items-start mb-2">
-<span class="card-tag" style="background: rgba(139,94,60,.1); color: #8B5E3C;">Data Competition</span>
-<span style="color: #8B7355; font-size: .75rem;">2025–2026</span>
-</div>
-<h3 class="card-title">ASA DataFest 2025 & Facilitator 2026</h3>
-<p class="card-desc">Team-based analysis of large real-world datasets. Selected as Facilitator for ASA DataFest 2026, mentoring teams and guiding data analysis workflows.</p>
-<div class="card-skills">
-<span class="skill-pill">EDA</span>
-<span class="skill-pill">Teamwork</span>
-<span class="skill-pill">Visualization</span>
-</div>
-<a href="projects.qmd#asa-datafest" class="card-link">View Project <i class="fas fa-arrow-right"></i></a>
-</div>
-</div>
+      <div class="project-card animate" style="animation-delay:.1s;">
+        <div class="card-header gradient-teal"><i class="fas fa-chart-line"></i></div>
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="card-num">02</div>
+            <span class="tag">Data Competition</span>
+          </div>
+          <h3 class="card-title">ASA DataFest 2025 &amp; Facilitator 2026</h3>
+          <p class="card-desc">Team-based analysis of large real-world datasets. Selected as Facilitator for ASA DataFest 2026, mentoring teams through the analysis workflow.</p>
+          <div class="card-skills">
+            <span class="skill-pill">EDA</span>
+            <span class="skill-pill">Teamwork</span>
+            <span class="skill-pill">Visualisation</span>
+          </div>
+          <a href="projects.qmd#asa-datafest" class="card-link">
+            View Project <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
 
-<!-- Project 3 -->
-<div class="project-card">
-<div class="card-header gradient-orange">
-<i class="fas fa-random"></i>
-</div>
-<div class="card-body">
-<div class="d-flex justify-content-between align-items-start mb-2">
-<span class="card-tag" style="background: rgba(160,82,45,.1); color: #A0522D;">Survey Design</span>
-<span style="color: var(--om-secondary); font-size: .75rem;"><i class="fas fa-star"></i> Top</span>
-</div>
-<h3 class="card-title">Applied Sampling — EV Adoption</h3>
-<p class="card-desc">Top-performing mini-project estimating electric vehicle adoption using stratified sampling with 23.75% variance reduction and Bayesian estimation.</p>
-<div class="card-skills">
-<span class="skill-pill">Sampling</span>
-<span class="skill-pill">Bayesian</span>
-<span class="skill-pill">R</span>
-</div>
-<a href="projects.qmd#applied-sampling" class="card-link">View Project <i class="fas fa-arrow-right"></i></a>
-</div>
-</div>
+      <div class="project-card animate" style="animation-delay:.2s;">
+        <div class="card-header gradient-olive"><i class="fas fa-random"></i></div>
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="card-num">03</div>
+            <span class="tag">Survey Design</span>
+          </div>
+          <h3 class="card-title">Applied Sampling: EV Adoption</h3>
+          <p class="card-desc">Estimating electric vehicle adoption with stratified sampling and Bayesian estimation. 23.75% variance reduction versus simple random sampling.</p>
+          <div class="card-skills">
+            <span class="skill-pill">Sampling</span>
+            <span class="skill-pill">Bayesian</span>
+            <span class="skill-pill">R</span>
+          </div>
+          <a href="projects.qmd#applied-sampling" class="card-link">
+            View Project <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
 
-</div>
+    </div>
 
-<div class="text-center mt-5">
-<a href="projects.qmd" class="btn-outline-custom">View All Projects <i class="fas fa-arrow-right ms-1"></i></a>
-</div>
+    <div class="text-center mt-5">
+      <a href="projects.qmd" class="btn-outline-custom">
+        View All Projects <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
 
-</div>
+  </div>
 </section>
 
-<!-- ====== QUICK SKILLS BAR ====== -->
-<section class="page-section reveal" style="background: var(--om-gradient-subtle);">
-<div class="container">
+<!-- ============ MILESTONES ============ -->
+<section class="page-section alt reveal">
+  <div class="container">
 
-<div class="section-header">
-<h2>At a Glance</h2>
-<p>Core competencies built through rigorous academic training and applied research.</p>
-</div>
+    <div class="section-header">
+      <h2>Milestones</h2>
+      <p>A few markers along the way.</p>
+    </div>
 
-<div class="row g-4">
+    <div class="archive-list" style="max-width: 800px; margin: 0 auto;">
+      <a class="archive-item" href="projects.qmd#regression-kriging">
+        <span class="date">2026</span>
+        <span class="title">SASA 3rd Prize, Honours Competition 2025/26</span>
+        <span class="meta">Award</span>
+      </a>
+      <a class="archive-item" href="projects.qmd#regression-kriging">
+        <span class="date">2026</span>
+        <span class="title">Peter Fridjhon Gold Medal and Liberty Award</span>
+        <span class="meta">Award</span>
+      </a>
+      <a class="archive-item" href="projects.qmd#regression-kriging">
+        <span class="date">2026</span>
+        <span class="title">SAADP Executive Director's Diamond Award</span>
+        <span class="meta">Recognition</span>
+      </a>
+      <a class="archive-item" href="projects.qmd#asa-datafest">
+        <span class="date">2026</span>
+        <span class="title">ASA DataFest 2026 Facilitator</span>
+        <span class="meta">Mentoring</span>
+      </a>
+      <a class="archive-item" href="projects.qmd#nithecs-diabetes">
+        <span class="date">2026</span>
+        <span class="title">NITheCS Winter Internship, Diabetes Risk Prediction</span>
+        <span class="meta">Internship</span>
+      </a>
+      <a class="archive-item" href="about.qmd">
+        <span class="date">2026</span>
+        <span class="title">MSc Mathematical Statistics, started at Wits</span>
+        <span class="meta">Education</span>
+      </a>
+      <a class="archive-item" href="projects.qmd#regression-kriging">
+        <span class="date">2025</span>
+        <span class="title">SASA 1st Prize, Best Poster</span>
+        <span class="meta">Award</span>
+      </a>
+      <a class="archive-item" href="projects.qmd#applied-sampling">
+        <span class="date">2025</span>
+        <span class="title">Applied Sampling, EV Adoption</span>
+        <span class="meta">Top Project</span>
+      </a>
+    </div>
 
-<div class="col-md-4">
-<div class="skill-category">
-<h3><i class="fas fa-code" style="color: var(--om-primary);"></i> Programming</h3>
-<div class="progress-bar-container">
-<div class="progress-label"><span>R (tidyverse, ggplot2, caret)</span><span>95%</span></div>
-<div class="progress-track"><div class="progress-fill" style="width: 95%;"></div></div>
-</div>
-<div class="progress-bar-container">
-<div class="progress-label"><span>SQL</span><span>85%</span></div>
-<div class="progress-track"><div class="progress-fill" style="width: 85%;"></div></div>
-</div>
-<div class="progress-bar-container">
-<div class="progress-label"><span>Excel (Advanced)</span><span>90%</span></div>
-<div class="progress-track"><div class="progress-fill" style="width: 90%;"></div></div>
-</div>
-<div class="progress-bar-container">
-<div class="progress-label"><span>Power BI</span><span>80%</span></div>
-<div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
-</div>
-</div>
-</div>
-
-<div class="col-md-4">
-<div class="skill-category">
-<h3><i class="fas fa-brain" style="color: var(--om-secondary);"></i> Statistical Methods</h3>
-<ul class="method-list">
-<li><i class="fas fa-check-circle"></i> Regression Analysis</li>
-<li><i class="fas fa-check-circle"></i> Spatial Statistics & Geostatistics</li>
-<li><i class="fas fa-check-circle"></i> Predictive Modelling</li>
-<li><i class="fas fa-check-circle"></i> Time Series Analysis</li>
-<li><i class="fas fa-check-circle"></i> Survival Analysis</li>
-<li><i class="fas fa-check-circle"></i> Bayesian Statistics</li>
-</ul>
-</div>
-</div>
-
-<div class="col-md-4">
-<div class="skill-category">
-<h3><i class="fas fa-briefcase" style="color: #7c3aed;"></i> Actuarial Exams</h3>
-<div class="exam-grid">
-<div class="exam-cell passed">A111</div>
-<div class="exam-cell passed">A112</div>
-<div class="exam-cell passed">A211</div>
-<div class="exam-cell passed">A212</div>
-<div class="exam-cell passed">A213</div>
-<div class="exam-cell passed">A113</div>
-<div class="exam-cell passed">N111</div>
-<div class="exam-summary">7 Passed</div>
-</div>
-<p style="font-size: .75rem; color: #8B7355; margin-top: .75rem; margin-bottom: 0;">Professional Actuarial Exams (IFOA/ASSA)</p>
-</div>
-</div>
-
-</div>
-
-</div>
+  </div>
 </section>
 
+<!-- ============ CONTACT ============ -->
+<section class="page-section">
+  <div class="container">
+    <div class="contact-section reveal">
+      <h2 style="font-family: var(--om-font-heading); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; margin-bottom: 1rem; color: #fff;">
+        Let's connect.
+      </h2>
+      <p style="max-width: 520px; margin: 0 auto 2rem; font-size: 1.05rem; opacity: .92; line-height: 1.7;">
+        Open to research collaborations, methodological discussions, and questions about my work.
+      </p>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="mailto:mofokengodey@gmail.com" class="contact-btn contact-btn-white">
+          <i class="fas fa-envelope"></i> Email me
+        </a>
+        <a href="https://www.linkedin.com/in/odey-mofokeng-94b043238/" target="_blank" rel="noopener"
+           class="contact-btn contact-btn-outline">
+          <i class="fab fa-linkedin"></i> LinkedIn
+        </a>
+        <a href="https://github.com/odeymofokeng-wits" target="_blank" rel="noopener"
+           class="contact-btn contact-btn-outline">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- ============ SCRIPTS ============ -->
+<script>
+(function () {
+  'use strict';
+
+  document.addEventListener('DOMContentLoaded', init);
+
+  function init() {
+    setupBackground();
+    setupProgress();
+    setupReveal();
+    setupCounters();
+    setupTypewriter();
+    setupScatter();
+  }
+
+  /* ============================================================
+     RICH DATA-THEMED BACKGROUND CANVAS
+     layers: orbs, grid, sine waves, bar chart, particle net
+     ============================================================ */
+  function setupBackground() {
+    const canvas = document.createElement('canvas');
+    canvas.id = 'bgCanvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.style.cssText =
+      'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;';
+    document.body.insertBefore(canvas, document.body.firstChild);
+
+    const ctx = canvas.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let W = 0, H = 0;
+    let particles = [];
+    let bars = [];
+
+    function resize() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const pCount = Math.min(110, Math.max(45, Math.floor((W * H) / 20000)));
+      particles = [];
+      for (let i = 0; i < pCount; i++) {
+        particles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: 1.4 + Math.random() * 2.0,
+          hue: Math.random() > 0.5 ? 0 : 1
+        });
+      }
+
+      const bCount = Math.max(24, Math.floor(W / 30));
+      bars = [];
+      for (let i = 0; i < bCount; i++) {
+        bars.push({
+          x: (i / bCount) * W,
+          w: (W / bCount) * 0.55,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.5 + Math.random() * 0.7,
+          maxH: 0.14 + Math.random() * 0.26
+        });
+      }
+    }
+
+    let time = 0;
+
+    function draw() {
+      time += 1;
+      ctx.clearRect(0, 0, W, H);
+
+      /* ---- 1. Color orbs ---- */
+      const orbs = [
+        { x: W * 0.15 + Math.sin(time * 0.003) * 60,
+          y: H * 0.2  + Math.cos(time * 0.002) * 60,
+          r: Math.max(W, H) * 0.42,
+          c1: 'rgba(47, 111, 176, 0.16)',
+          c2: 'rgba(47, 111, 176, 0)' },
+        { x: W * 0.85 + Math.cos(time * 0.0025) * 70,
+          y: H * 0.78 + Math.sin(time * 0.0032) * 70,
+          r: Math.max(W, H) * 0.4,
+          c1: 'rgba(42, 140, 130, 0.14)',
+          c2: 'rgba(42, 140, 130, 0)' }
+      ];
+      for (const o of orbs) {
+        const g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+        g.addColorStop(0, o.c1);
+        g.addColorStop(1, o.c2);
+        ctx.fillStyle = g;
+        ctx.fillRect(o.x - o.r, o.y - o.r, o.r * 2, o.r * 2);
+      }
+
+      /* ---- 2. Drifting grid ---- */
+      ctx.strokeStyle = 'rgba(27, 36, 48, 0.055)';
+      ctx.lineWidth = 1.5;
+      const gridSize = 64;
+      const offset = (time * 0.18) % gridSize;
+      ctx.beginPath();
+      for (let x = -gridSize + offset; x < W + gridSize; x += gridSize) {
+        ctx.moveTo(Math.floor(x) + 0.5, 0);
+        ctx.lineTo(Math.floor(x) + 0.5, H);
+      }
+      for (let y = -gridSize + offset; y < H + gridSize; y += gridSize) {
+        ctx.moveTo(0, Math.floor(y) + 0.5);
+        ctx.lineTo(W, Math.floor(y) + 0.5);
+      }
+      ctx.stroke();
+
+      /* ---- 3. Flowing sine waves ---- */
+      const waveCount = 3;
+      for (let w = 0; w < waveCount; w++) {
+        ctx.beginPath();
+        const amp   = 46 + w * 18;
+        const freq  = 0.0032 + w * 0.0011;
+        const yBase = H * (0.34 + w * 0.15);
+        const phase = time * 0.012 * (w + 1) * 0.5;
+
+        for (let x = 0; x <= W; x += 5) {
+          const y = yBase
+                  + Math.sin(x * freq + phase) * amp
+                  + Math.sin(x * freq * 1.7 + phase * 1.35) * amp * 0.4;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = w % 2 === 0
+          ? 'rgba(47, 111, 176, 0.22)'
+          : 'rgba(42, 140, 130, 0.22)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      /* ---- 4. Breathing bar chart ---- */
+      for (const bar of bars) {
+        const pulse = Math.sin(time * 0.02 * bar.speed + bar.phase) * 0.5 + 0.5;
+        const h = pulse * H * bar.maxH;
+        const g = ctx.createLinearGradient(0, H - h, 0, H);
+        g.addColorStop(0, 'rgba(47, 111, 176, 0.22)');
+        g.addColorStop(1, 'rgba(47, 111, 176, 0.02)');
+        ctx.fillStyle = g;
+        ctx.fillRect(bar.x, H - h, bar.w, h);
+      }
+
+      /* ---- 5. Particle constellation ---- */
+      const maxDist = 135;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0) { p.x = 0; p.vx *= -1; }
+        if (p.x > W) { p.x = W; p.vx *= -1; }
+        if (p.y < 0) { p.y = 0; p.vy *= -1; }
+        if (p.y > H) { p.y = H; p.vy *= -1; }
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < maxDist * maxDist) {
+            const alpha = (1 - Math.sqrt(d2) / maxDist) * 0.16;
+            ctx.strokeStyle = p.hue === 0
+              ? 'rgba(47, 111, 176, ' + alpha + ')'
+              : 'rgba(42, 140, 130, ' + alpha + ')';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+
+        const col = p.hue === 0 ? '47, 111, 176' : '42, 140, 130';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + col + ', 0.55)';
+        ctx.fill();
+      }
+    }
+
+    function loop() {
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    if (!reduced) loop();
+    else draw();
+  }
+
+
+  /* ============================================================
+     HERO: INTERACTIVE SCATTER + LIVE OLS + RESIDUALS
+     ============================================================ */
+  function setupScatter() {
+    const canvas = document.getElementById('statCanvas');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const state = {
+      points: [],
+      mouse: { x: -9999, y: -9999, active: false },
+      width: 0, height: 0,
+      r2: 0
+    };
+
+    const POINT_COUNT = 70;
+    const MAX_POINTS = 140;
+    const CONNECT_DIST = 120;
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      state.width = Math.max(1, rect.width);
+      state.height = Math.max(1, rect.height);
+      canvas.width = Math.floor(state.width * dpr);
+      canvas.height = Math.floor(state.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function addPoint(pos, seed) {
+      state.points.push({
+        x: pos.x,
+        y: pos.y,
+        vx: (Math.random() - 0.5) * (seed ? 0.32 : 0.9),
+        vy: (Math.random() - 0.5) * (seed ? 0.32 : 0.9),
+        r: 2.2 + Math.random() * 2.2,
+        alpha: 0.75 + Math.random() * 0.25
+      });
+    }
+
+    function seed() {
+      state.points = [];
+      for (let i = 0; i < POINT_COUNT; i++) {
+        const x = Math.random() * state.width;
+        const baseY = state.height * 0.85 - (x / state.width) * state.height * 0.55;
+        const y = baseY + (Math.random() - 0.5) * state.height * 0.42;
+        addPoint({
+          x: x,
+          y: Math.max(12, Math.min(state.height - 12, y))
+        }, true);
+      }
+    }
+
+    function bind() {
+      const container = canvas.parentElement;
+      if (!container) return;
+
+      container.addEventListener('pointermove', function (e) {
+        const rect = canvas.getBoundingClientRect();
+        state.mouse.x = e.clientX - rect.left;
+        state.mouse.y = e.clientY - rect.top;
+        state.mouse.active = true;
+      });
+      container.addEventListener('pointerleave', function () {
+        state.mouse.active = false;
+      });
+      container.addEventListener('click', function (e) {
+        if (e.target.closest('a, button, input, textarea, select')) return;
+        if (state.points.length >= MAX_POINTS) return;
+        const rect = canvas.getBoundingClientRect();
+        addPoint({
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top
+        }, false);
+      });
+
+      let resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          resize();
+          seed();
+          if (reduced) draw();
+        }, 180);
+      });
+    }
+
+    function step() {
+      const damping = 0.96;
+      for (const p of state.points) {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (state.mouse.active) {
+          const dx = state.mouse.x - p.x;
+          const dy = state.mouse.y - p.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 200 && dist > 1) {
+            const force = (1 - dist / 200) * 0.22;
+            p.vx += (dx / dist) * force;
+            p.vy += (dy / dist) * force;
+          }
+        }
+
+        p.vx *= damping;
+        p.vy *= damping;
+
+        if (p.x < 0) { p.x = 0; p.vx = Math.abs(p.vx) * 0.5; }
+        if (p.x > state.width) { p.x = state.width; p.vx = -Math.abs(p.vx) * 0.5; }
+        if (p.y < 0) { p.y = 0; p.vy = Math.abs(p.vy) * 0.5; }
+        if (p.y > state.height) { p.y = state.height; p.vy = -Math.abs(p.vy) * 0.5; }
+      }
+    }
+
+    function computeOLS() {
+      const n = state.points.length;
+      if (n < 2) return null;
+      let sx = 0, sy = 0, sxy = 0, sxx = 0;
+      for (const p of state.points) {
+        sx += p.x; sy += p.y;
+        sxy += p.x * p.y; sxx += p.x * p.x;
+      }
+      const meanX = sx / n, meanY = sy / n;
+      const denom = sxx - n * meanX * meanX;
+      if (Math.abs(denom) < 1e-6) return null;
+      const slope = (sxy - n * meanX * meanY) / denom;
+      const intercept = meanY - slope * meanX;
+
+      let ssRes = 0, ssTot = 0;
+      for (const p of state.points) {
+        const pred = slope * p.x + intercept;
+        ssRes += (p.y - pred) * (p.y - pred);
+        ssTot += (p.y - meanY) * (p.y - meanY);
+      }
+      const r2 = ssTot > 0 ? 1 - ssRes / ssTot : 0;
+      const stdErr = Math.sqrt(ssRes / Math.max(1, n - 2));
+      return { slope: slope, intercept: intercept, r2: r2, stdErr: stdErr };
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, state.width, state.height);
+      const fit = computeOLS();
+
+      if (fit) {
+        state.r2 = fit.r2;
+
+        const y1 = fit.intercept;
+        const y2 = fit.slope * state.width + fit.intercept;
+        const band = fit.stdErr * 1.8;
+
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(42, 140, 130, 0.10)';
+        ctx.moveTo(0, y1 - band);
+        ctx.lineTo(state.width, y2 - band);
+        ctx.lineTo(state.width, y2 + band);
+        ctx.lineTo(0, y1 + band);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(47, 111, 176, 0.25)';
+        ctx.lineWidth = 1.5;
+        for (const p of state.points) {
+          const predY = fit.slope * p.x + fit.intercept;
+          if (Math.abs(p.y - predY) > 3) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x, predY);
+            ctx.stroke();
+          }
+        }
+
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(42, 140, 130, 0.9)';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([9, 7]);
+        ctx.moveTo(0, y1);
+        ctx.lineTo(state.width, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      for (let i = 0; i < state.points.length; i++) {
+        const p = state.points[i];
+        for (let j = i + 1; j < state.points.length; j++) {
+          const q = state.points[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < CONNECT_DIST * CONNECT_DIST) {
+            const alpha = (1 - Math.sqrt(d2) / CONNECT_DIST) * 0.18;
+            ctx.strokeStyle = 'rgba(47, 111, 176, ' + alpha + ')';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      for (const p of state.points) {
+        const dx = p.x - state.mouse.x;
+        const dy = p.y - state.mouse.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        const proximity = state.mouse.active ? Math.max(0, 1 - dist / 240) : 0;
+
+        if (proximity > 0.08) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r + 7 + proximity * 4, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(47, 111, 176, ' + (proximity * 0.35) + ')';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r + 3 + proximity * 2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(47, 111, 176, ' + (0.12 + proximity * 0.3) + ')';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r + proximity * 1.2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(47, 111, 176, ' + Math.min(1, p.alpha + proximity * 0.35) + ')';
+        ctx.fill();
+      }
+
+      if (state.mouse.active) {
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(47, 111, 176, 0.35)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 6]);
+        ctx.moveTo(state.mouse.x - 22, state.mouse.y);
+        ctx.lineTo(state.mouse.x + 22, state.mouse.y);
+        ctx.moveTo(state.mouse.x, state.mouse.y - 22);
+        ctx.lineTo(state.mouse.x, state.mouse.y + 22);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    function loop() {
+      step();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    resize();
+    seed();
+    bind();
+    if (!reduced) loop();
+    else draw();
+
+    const r2El = document.getElementById('r2Value');
+    if (r2El) {
+      setInterval(function () {
+        if (typeof state.r2 === 'number') r2El.textContent = state.r2.toFixed(3);
+      }, 400);
+    }
+  }
+
+
+  /* ---- Reading progress ---- */
+  function setupProgress() {
+    const bar = document.getElementById('readingProgress');
+    if (!bar) return;
+    const update = function () {
+      const top = window.scrollY;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (h > 0 ? (top / h) * 100 : 0) + '%';
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  /* ---- Scroll reveal ---- */
+  function setupReveal() {
+    const els = document.querySelectorAll('.reveal, .animate, .animate-in, [class*="animate-delay"]');
+    if (!els.length) return;
+    const obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { obs.observe(el); });
+  }
+
+  /* ---- Animated counters ---- */
+  function setupCounters() {
+    const els = document.querySelectorAll('.counter');
+    if (!els.length) return;
+
+    const animate = function (el) {
+      const target = parseFloat(el.dataset.target);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const suffix = el.dataset.suffix || '';
+      const prefix = el.dataset.prefix || '';
+      const duration = 1400;
+      const start = performance.now();
+
+      function tick(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = prefix + (target * eased).toFixed(decimals) + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = prefix + target.toFixed(decimals) + suffix;
+      }
+      requestAnimationFrame(tick);
+    };
+
+    const obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          animate(e.target);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    els.forEach(function (el) { obs.observe(el); });
+  }
+
+  /* ---- Typewriter ---- */
+  function setupTypewriter() {
+    const el = document.getElementById('typewriter');
+    if (!el) return;
+    const phrases = [
+      'reading spatial data, one kriging at a time',
+      'SASA 2025 & 2026 prizewinner',
+      'Bayesian spatial copula framework',
+      'R · tidyverse · ggplot2',
+      'python · scipy · lifelines',
+      'survival analysis & actuarial tables',
+      'MSc in progress @ Wits'
+    ];
+    let i = 0, c = 0, deleting = false;
+
+    function tick() {
+      const current = phrases[i];
+      if (deleting) {
+        c--;
+        el.textContent = current.slice(0, c);
+        if (c === 0) { deleting = false; i = (i + 1) % phrases.length; setTimeout(tick, 300); return; }
+        setTimeout(tick, 35);
+      } else {
+        c++;
+        el.textContent = current.slice(0, c);
+        if (c === current.length) { deleting = true; setTimeout(tick, 1800); return; }
+        setTimeout(tick, 75 + Math.random() * 40);
+      }
+    }
+    tick();
+  }
+
+})();
+</script>
 ```
