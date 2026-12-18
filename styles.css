@@ -1931,3 +1931,41 @@ html:not([data-bs-theme="dark"]) .pdf-preview-open {
     font-size: 1.8rem;
   }
 }
+
+/* =============================================
+   ABOUT PAGE SURVIVAL CANVAS: MOBILE FIX
+   ============================================= */
+@media (max-width: 768px) {
+  .about-survival-wrap {
+    padding: 1.25rem !important;
+  }
+  .about-survival-inner {
+    padding: .5rem !important;
+  }
+  .survival-canvas {
+    height: 220px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: block !important;
+  }
+  .about-survival-caption {
+    font-size: .7rem !important;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-survival-wrap {
+    padding: 1rem !important;
+  }
+  .about-survival-inner {
+    padding: .4rem !important;
+  }
+  .survival-canvas {
+    height: 190px !important;
+  }
+  .about-survival-caption {
+    font-size: .65rem !important;
+    letter-spacing: .02em;
+  }
+}

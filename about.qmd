@@ -33,11 +33,11 @@ title: "About Me"
 
       <!-- Left: Visual -->
       <div class="col-lg-4 text-center">
-        <div style="background: var(--om-gradient-hero); border-radius: var(--om-radius-lg); padding: 2rem; position: relative; box-shadow: 0 20px 50px -20px rgba(47, 111, 176, .35);">
-          <div style="background: var(--om-surface); border-radius: var(--om-radius); padding: 1rem;">
-            <canvas id="survivalCanvas" style="height: 260px;" aria-label="Animated survival curve"></canvas>
+          <div class="about-survival-wrap" style="background: var(--om-gradient-hero); border-radius: var(--om-radius-lg); padding: 2rem; position: relative; box-shadow: 0 20px 50px -20px rgba(47, 111, 176, .35);">
+          <div class="about-survival-inner" style="background: var(--om-surface); border-radius: var(--om-radius); padding: 1rem;">
+            <canvas id="survivalCanvas" class="survival-canvas" style="height: 260px;" aria-label="Animated survival curve"></canvas>
           </div>
-          <div style="margin-top: .75rem; font-size: .75rem; color: rgba(255,255,255,.9); letter-spacing: .04em; text-transform: uppercase;">
+          <div class="about-survival-caption" style="margin-top: .75rem; font-size: .75rem; color: rgba(255,255,255,.9); letter-spacing: .04em; text-transform: uppercase;">
             Survival analysis · life tables
           </div>
         </div>
