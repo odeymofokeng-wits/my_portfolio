@@ -99,8 +99,6 @@ my_portfolio/
 
 ---
 
-### Block 7: Getting Started
-
 ```markdown
 ## Getting Started
 
@@ -119,7 +117,6 @@ cd my_portfolio
 
 ---
 
-### Block 8: Deploying to GitHub Pages
 
 ```markdown
 ## Deploying to GitHub Pages
@@ -139,8 +136,6 @@ https://odeymofokeng-wits.github.io/my_portfolio/
 
 
 ---
-
-### Block 9: Customisation Guide
 
 ```markdown
 ## Customisation Guide
