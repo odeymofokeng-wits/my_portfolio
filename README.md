@@ -38,7 +38,6 @@ The site is hosted on **GitHub Pages** and renders directly from the `/docs` out
 | **ASA DataFest 2025 & Facilitator 2026** | Data Competition | Team analysis + selected as Facilitator for 2026 |
 | **Statistical Elements of Reliability Analysis** | Survival Analysis | Lifetime data & failure time modelling |
 | **Applied Sampling -- EV Adoption** | Survey Design | 23.75% variance reduction; Bayesian estimation |
-| **Biostatistics -- Treatment-Dependent Censoring** | Health Data | Informative censoring & IPCW adjustment |
 
 ---
 
@@ -84,7 +83,6 @@ my_portfolio/
 │   ├── datafest/            # DataFest photos & article
 │   └── course_mini_projects/
 │       ├── applied_sampling/
-│       └── biostatistics/
 ├── odey-portfolio.Rproj     # RStudio project file
 ├── .gitignore               # Git ignore rules
 ├── .Rprofile                # R startup configuration
