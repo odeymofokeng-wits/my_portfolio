@@ -27,8 +27,21 @@ page-layout: full
   }
   .hero-section .hero-content { position: relative; z-index: 2; }
 
-  .hero-r2-pill { position: absolute; bottom: 1.5rem; right: 1.5rem; z-index: 3; }
-  @media (max-width: 768px) { .hero-r2-pill { bottom: .75rem; right: .75rem; } }
+   .hero-r2-pill {
+    position: absolute;
+    bottom: .5rem;
+    right: .5rem;
+    z-index: 3;
+    transform: scale(.82);
+    transform-origin: bottom right;
+  }
+  @media (max-width: 991px) {
+    .hero-r2-pill {
+      transform: scale(.72);
+      bottom: .35rem;
+      right: .35rem;
+    }
+  }
 
   /* ---- Ticker ---- */
   .ticker__track { gap: 0 !important; }
@@ -51,13 +64,7 @@ page-layout: full
 <section class="hero-section" id="heroSection">
   <canvas class="hero-canvas" id="statCanvas" aria-hidden="true"></canvas>
 
-  <div class="live-pill hero-r2-pill" title="Live OLS regression on the drifting data">
-    <span class="dot"></span>
-    <i class="fas fa-chart-line"></i>
-    <span style="color: var(--om-ink-muted);">live OLS</span>
-    <span class="sep">·</span>
-    <span>R² = <span id="r2Value">0.000</span></span>
-  </div>
+
 
   <div class="hero-content container">
     <div class="row align-items-center g-5">
@@ -135,11 +142,19 @@ page-layout: full
       <!-- Right: stat cards with counters -->
       <div class="col-lg-5 animate">
         <div class="row g-3">
-          <div class="col-6">
-            <div class="stat-card">
+                    <div class="col-6">
+            <div class="stat-card" style="position: relative;">
               <div class="stat-value counter" data-target="7" data-decimals="0"
                    style="color: var(--om-primary);">7</div>
               <div class="stat-label">Actuarial Exams</div>
+
+              <div class="live-pill hero-r2-pill" title="Live OLS regression on the drifting data">
+                <span class="dot"></span>
+                <i class="fas fa-chart-line"></i>
+                <span style="color: var(--om-ink-muted);">live OLS</span>
+                <span class="sep">·</span>
+                <span>R² = <span id="r2Value">0.000</span></span>
+              </div>
             </div>
           </div>
           <div class="col-6">

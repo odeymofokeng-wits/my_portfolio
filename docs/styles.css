@@ -1683,3 +1683,289 @@ html:not([data-bs-theme="dark"]) .pdf-preview-loading {
 html:not([data-bs-theme="dark"]) .pdf-preview-open {
   color: #071018 !important;
 }
+
+/* =============================================
+   MOBILE OPTIMISATION (<= 768px)
+   ============================================= */
+@media (max-width: 768px) {
+
+  /* Tighter page padding so content fills the screen nicely */
+  .page-section {
+    padding: 3rem 0;
+  }
+  .page-section .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Hero: shorter height, more breathing room from navbar */
+  .hero-section {
+    min-height: auto;
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+  }
+  .hero-content h1 {
+    font-size: clamp(2rem, 8vw, 2.6rem) !important;
+  }
+  .hero-content p.fs-4 {
+    font-size: 1.05rem !important;
+  }
+  .hero-content p {
+    font-size: .98rem !important;
+    line-height: 1.65 !important;
+  }
+
+  /* Badges and pills wrap without overflowing */
+  .hero-badge,
+  .live-pill {
+    font-size: .72rem;
+    padding: .4rem .9rem;
+    white-space: normal;
+    max-width: 100%;
+  }
+  .hero-r2-pill {
+    position: static !important;
+    margin-top: 1rem;
+    display: inline-flex;
+  }
+
+  /* Stat cards: slightly tighter */
+  .stat-card {
+    padding: 1.25rem .75rem;
+  }
+  .stat-card .stat-value {
+    font-size: 1.6rem;
+  }
+
+  /* Project cards: single column, tighter */
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .project-card .card-header {
+    height: 130px;
+  }
+  .project-card .card-header i {
+    font-size: 2.4rem;
+  }
+  .card-num {
+    font-size: 38px;
+  }
+  .card-title {
+    font-size: 1.05rem;
+  }
+
+  /* Galleries: force single column on phones */
+  .gallery-grid[style*="repeat(2"] ,
+  .gallery-grid[style*="repeat(3"],
+  .gallery-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Contact banner: lighter padding so text isn't squeezed */
+  .contact-section {
+    padding: 2.5rem 1.25rem;
+    border-radius: 1rem;
+  }
+  .contact-section h1,
+  .contact-section h2 {
+    font-size: 1.9rem !important;
+  }
+
+  /* Contact hero canvas: keep it compact */
+  .contact-hero .contact-canvas {
+    opacity: .7;
+  }
+
+  /* PDF preview cards: full width, tighter meta row */
+  .pdf-preview-card {
+    border-radius: .6rem;
+  }
+  .pdf-preview-meta {
+    padding: .55rem .75rem;
+    font-size: .78rem;
+  }
+  .pdf-preview-title {
+    font-size: .8rem;
+  }
+  .pdf-preview-download {
+    padding: .25rem .55rem;
+    font-size: .7rem;
+  }
+
+  /* Section headers */
+  .section-header h2 {
+    font-size: 1.9rem !important;
+  }
+  .section-header p {
+    font-size: .95rem;
+  }
+
+  /* Ticker: slightly smaller */
+  .ticker__track {
+    font-size: .72rem;
+    letter-spacing: .1em;
+  }
+
+  /* Timeline */
+  .timeline {
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    left: .85rem;
+  }
+  .timeline-dot {
+    left: -2.15rem;
+    width: 1.9rem;
+    height: 1.9rem;
+    font-size: .65rem;
+  }
+  .timeline-item h3 {
+    font-size: 1rem;
+  }
+  .timeline-item p {
+    font-size: .9rem !important;
+  }
+
+  /* Archive list */
+  .archive-item {
+    gap: .85rem;
+    padding: 1rem 0;
+  }
+  .archive-item .title {
+    font-size: 1rem;
+  }
+  .archive-item .date {
+    width: 3.2rem;
+    font-size: .68rem;
+  }
+
+  /* Exam grid */
+  .exam-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .exam-cell {
+    font-size: .74rem;
+    padding: .45rem;
+  }
+
+  /* Footer */
+  .nav-footer {
+    padding: 1.5rem 1rem;
+    font-size: .82rem;
+  }
+
+  /* Reading progress bar: slightly thinner */
+  .reading-progress {
+    height: 2px;
+  }
+}
+
+/* Extra small phones (<= 480px) */
+@media (max-width: 480px) {
+
+  .page-section {
+    padding: 2.25rem 0;
+  }
+
+  .hero-content h1 {
+    font-size: 1.9rem !important;
+  }
+  .hero-content .d-flex.flex-wrap.gap-3 {
+    flex-direction: column;
+  }
+  .hero-content .d-flex.flex-wrap.gap-3 a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Project card body */
+  .project-card .card-body {
+    padding: 1.25rem 1rem;
+  }
+
+  /* Contact */
+  .contact-section {
+    padding: 2rem 1rem;
+  }
+  .contact-section h1,
+  .contact-section h2 {
+    font-size: 1.6rem !important;
+  }
+
+  /* Contact buttons stack */
+  .contact-section .d-flex.flex-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .contact-section .contact-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Section headers */
+  .section-header h2 {
+    font-size: 1.6rem !important;
+  }
+
+  /* PDF cards */
+  .pdf-preview-meta {
+    flex-wrap: wrap;
+    gap: .4rem;
+  }
+  .pdf-preview-download {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Exams */
+  .exam-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Achievement cards */
+  .achievement-card {
+    padding: 1.5rem 1rem;
+  }
+  .achievement-card i {
+    font-size: 1.8rem;
+  }
+}
+
+/* =============================================
+   ABOUT PAGE SURVIVAL CANVAS: MOBILE FIX
+   ============================================= */
+@media (max-width: 768px) {
+  .about-survival-wrap {
+    padding: 1.25rem !important;
+  }
+  .about-survival-inner {
+    padding: .5rem !important;
+  }
+  .survival-canvas {
+    height: 220px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: block !important;
+  }
+  .about-survival-caption {
+    font-size: .7rem !important;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-survival-wrap {
+    padding: 1rem !important;
+  }
+  .about-survival-inner {
+    padding: .4rem !important;
+  }
+  .survival-canvas {
+    height: 190px !important;
+  }
+  .about-survival-caption {
+    font-size: .65rem !important;
+    letter-spacing: .02em;
+  }
+}
